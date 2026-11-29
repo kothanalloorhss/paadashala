@@ -5,7 +5,8 @@
     "portal_title": "Padashala Digital Classroom",
     "portal_title_ml": "പാഠശാല ഡിജിറ്റൽ ക്ലാസ്സ്റൂം",
     "tagline": "Interactive Classroom Notes & Slide Deck Presentation System",
-    "tagline_ml": "ഇന്ററാക്ടീവ് ക്ലാസ്സ്റൂം നോട്ട്സും സ്ലൈഡ് പ്രസന്റേഷനും"
+    "tagline_ml": "ഇന്ററാക്ടീവ് ക്ലാസ്സ്റൂം നോട്ട്സും സ്ലൈഡ് പ്രസന്റേഷനും",
+    "whatsapp_contact": "https://wa.me/YOUR_NUMBER?text=Hi%20Padashala%20Team,%20I%20am%20a%20teacher/contributor%20and%20would%20like%20to%20share%20notes%20or%20collaborate%20on%20classroom%20slides!"
   },
   "classes": [
     {
@@ -75,6 +76,7 @@
         "id": "physics",
         "name": "Physics",
         "name_ml": "ഭൗതികശാസ്ത്രം",
+        "type": "science",
         "icon": "Zap",
         "color": "from-amber-500 to-orange-600",
         "accent": "amber",
@@ -84,6 +86,7 @@
         "id": "chemistry",
         "name": "Chemistry",
         "name_ml": "രസതന്ത്രം",
+        "type": "science",
         "icon": "FlaskConical",
         "color": "from-cyan-500 to-teal-600",
         "accent": "cyan",
@@ -93,6 +96,7 @@
         "id": "biology",
         "name": "Biology",
         "name_ml": "ജീവശാസ്ത്രം",
+        "type": "science",
         "icon": "Dna",
         "color": "from-emerald-500 to-green-600",
         "accent": "emerald",
@@ -102,18 +106,40 @@
         "id": "maths",
         "name": "Mathematics",
         "name_ml": "ഗണിതം",
+        "type": "mathematics",
         "icon": "Calculator",
         "color": "from-blue-600 to-indigo-700",
         "accent": "blue",
         "chapters_count": 2
       },
       {
+        "id": "malayalam",
+        "name": "Malayalam",
+        "name_ml": "മലയാളം",
+        "type": "language",
+        "icon": "BookOpen",
+        "color": "from-rose-500 to-pink-600",
+        "accent": "rose",
+        "chapters_count": 1
+      },
+      {
+        "id": "english",
+        "name": "English",
+        "name_ml": "ഇംഗ്ലീഷ്",
+        "type": "language",
+        "icon": "BookOpen",
+        "color": "from-violet-600 to-purple-700",
+        "accent": "violet",
+        "chapters_count": 1
+      },
+      {
         "id": "social_science",
         "name": "Social Science",
         "name_ml": "സാമൂഹ്യശാസ്ത്രം",
+        "type": "humanities",
         "icon": "Globe",
-        "color": "from-rose-500 to-red-600",
-        "accent": "rose",
+        "color": "from-orange-500 to-red-600",
+        "accent": "orange",
         "chapters_count": 1
       }
     ],
@@ -122,6 +148,7 @@
         "id": "physics",
         "name": "Physics",
         "name_ml": "ഭൗതികശാസ്ത്രം",
+        "type": "science",
         "icon": "Zap",
         "color": "from-amber-500 to-orange-600",
         "accent": "amber",
@@ -133,6 +160,7 @@
         "id": "basic_science",
         "name": "Basic Science",
         "name_ml": "അടിസ്ഥാന ശാസ്ത്രം",
+        "type": "science",
         "icon": "Microscope",
         "color": "from-emerald-500 to-teal-600",
         "accent": "emerald",
@@ -144,6 +172,7 @@
         "id": "basic_science",
         "name": "Basic Science",
         "name_ml": "അടിസ്ഥാന ശാസ്ത്രം",
+        "type": "science",
         "icon": "Leaf",
         "color": "from-green-500 to-emerald-600",
         "accent": "green",
@@ -155,6 +184,7 @@
         "id": "basic_science",
         "name": "Basic Science",
         "name_ml": "അടിസ്ഥാന ശാസ്ത്രം",
+        "type": "science",
         "icon": "Sparkles",
         "color": "from-cyan-500 to-blue-600",
         "accent": "cyan",
@@ -166,6 +196,7 @@
         "id": "basic_science",
         "name": "Basic Science",
         "name_ml": "അടിസ്ഥാന ശാസ്ത്രം",
+        "type": "science",
         "icon": "Sprout",
         "color": "from-lime-500 to-green-600",
         "accent": "lime",
@@ -174,6 +205,40 @@
     ]
   },
   "chapters": {
+    "class_10_malayalam": [
+      {
+        "id": "ch01_plavilakkanji",
+        "number": 1,
+        "title": "Plavilakkanji (Prose)",
+        "title_ml": "പ്ലാവിലക്കഞ്ഞി",
+        "description": "Rural life, maternal compassion, and traditional culture by N. Mohanan with vocabulary and analysis.",
+        "description_ml": "എൻ. മോഹനന്റെ 'പ്ലാവിലക്കഞ്ഞി' - ഗ്രാമീണ ജീവിതം, വിശപ്പിന്റെ നോവ്, മാതൃസ്നേഹം, ഭാഷാപ്രയോഗങ്ങൾ.",
+        "topics": ["Author: N. Mohanan", "Theme of Hunger & Love", "Rural Nostalgia", "Grammar & Expressions"],
+        "topics_ml": ["എൻ. മോഹനൻ", "മാതൃസ്നേഹം", "ഗ്രാമീണ സ്മരണകൾ", "ഭാഷാപ്രയോഗങ്ങൾ"],
+        "slides_count": 4,
+        "duration": "30 mins",
+        "files": {
+          "ml": "content/notes/class_10/malayalam/ch01_plavilakkanji_ml.md"
+        }
+      }
+    ],
+    "class_10_english": [
+      {
+        "id": "ch01_adventures_in_banyan_tree",
+        "number": 1,
+        "title": "Adventures in a Banyan Tree",
+        "title_ml": "അഡ്വഞ്ചേഴ്സ് ഇൻ എ ബനിയൻ ട്രീ",
+        "description": "Ruskin Bond's classic nature story: the majestic tree, boy's reading paradise, and the fight between cobra and mongoose.",
+        "description_ml": "റസ്കിൻ ബോണ്ടിന്റെ പ്രകൃതിസ്നേഹം, ബനിയൻ മരം, കോബ്രയും കീരിയും തമ്മിലുള്ള പോരാട്ടം, സാഹിത്യ ഭംഗി.",
+        "topics": ["Author: Ruskin Bond", "Boy's Reading Spot", "Cobra vs Mongoose", "Literary Devices"],
+        "topics_ml": ["റസ്കിൻ ബോണ്ട്", "വായനാവസന്തം", "കോബ്രയും കീരിയും", "ഭാഷാപ്രയോഗങ്ങൾ"],
+        "slides_count": 5,
+        "duration": "35 mins",
+        "files": {
+          "en": "content/notes/class_10/english/ch01_banyan_tree_en.md"
+        }
+      }
+    ],
     "class_10_physics": [
       {
         "id": "ch01_effects_of_electric_current",

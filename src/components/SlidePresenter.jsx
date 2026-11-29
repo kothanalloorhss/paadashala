@@ -10,12 +10,9 @@ import {
   Layers,
   Lightbulb,
   ArrowLeft,
-  Settings2,
   ZoomIn,
-  ZoomOut,
-  Sparkles,
-  BookOpen,
-  Volume2
+  MessageCircle,
+  Sparkles
 } from 'lucide-react';
 import { parseMarkdownToSlides } from '../utils/markdownParser';
 import SlideOverviewModal from './SlideOverviewModal';
@@ -53,6 +50,9 @@ const PRESENTATION_THEMES = {
   }
 };
 
+// WhatsApp collaborator contact link
+const WHATSAPP_CONTRIBUTOR_URL = "https://wa.me/YOUR_NUMBER?text=Hi%20Padashala%20Team,%20I%20am%20a%20teacher/contributor%20and%20would%20like%20to%20share%20notes%20or%20collaborate%20on%20classroom%20slides!";
+
 export default function SlidePresenter({
   chapter,
   currentClass,
@@ -74,14 +74,31 @@ export default function SlidePresenter({
 
   const presenterRef = useRef(null);
 
-  // Determine current file based on selected language
-  const currentFilePath = chapter?.files ? chapter.files[lang] || chapter.files['en'] : null;
+  // Check if dual-language files exist for this chapter
+  const hasDualFiles = chapter?.files && chapter.files.ml && chapter.files.en;
+
+  // Determine current file path or direct rawMarkdown
+  const currentFilePath = chapter?.files ? chapter.files[lang] || chapter.files['en'] || chapter.files['ml'] : null;
 
   // Load markdown content when file or lang changes
   useEffect(() => {
     let isCancelled = false;
 
     async function loadMarkdown() {
+      // 1. If direct rawMarkdown was provided (Paste & Present or Personal Notes)
+      if (chapter?.rawMarkdown) {
+        setLoading(true);
+        setError(null);
+        const parsed = parseMarkdownToSlides(chapter.rawMarkdown);
+        if (!isCancelled) {
+          setSlides(parsed);
+          setCurrentSlideIndex(0);
+          setLoading(false);
+        }
+        return;
+      }
+
+      // 2. Load from remote file path
       if (!currentFilePath) {
         setError('No slide markdown file specified for this chapter.');
         setLoading(false);
@@ -100,7 +117,7 @@ export default function SlidePresenter({
         if (!isCancelled) {
           const parsed = parseMarkdownToSlides(text);
           setSlides(parsed);
-          // Clamp index if necessary
+          // Keep within bounds
           setCurrentSlideIndex((prev) => Math.min(prev, Math.max(0, parsed.length - 1)));
           setLoading(false);
         }
@@ -118,7 +135,7 @@ export default function SlidePresenter({
     return () => {
       isCancelled = true;
     };
-  }, [currentFilePath, lang]);
+  }, [currentFilePath, lang, chapter?.rawMarkdown]);
 
   // Fullscreen toggle
   const toggleFullscreen = () => {
@@ -157,13 +174,12 @@ export default function SlidePresenter({
   // Keyboard Navigation
   useEffect(() => {
     function handleKeyDown(e) {
-      // Don't trigger if an input is active
       if (['INPUT', 'TEXTAREA'].includes(e.target.tagName)) return;
 
       switch (e.key) {
         case 'ArrowRight':
         case 'PageDown':
-        case ' ': // Spacebar
+        case ' ':
           e.preventDefault();
           goToNextSlide();
           break;
@@ -191,8 +207,10 @@ export default function SlidePresenter({
         case 'M':
         case 'l':
         case 'L':
-          e.preventDefault();
-          setLang((prev) => (prev === 'ml' ? 'en' : 'ml'));
+          if (hasDualFiles) {
+            e.preventDefault();
+            setLang((prev) => (prev === 'ml' ? 'en' : 'ml'));
+          }
           break;
         case 'Escape':
           if (showOverview) {
@@ -206,7 +224,7 @@ export default function SlidePresenter({
 
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
-  }, [slides.length, currentSlideIndex, showOverview]);
+  }, [slides.length, currentSlideIndex, showOverview, hasDualFiles]);
 
   const currentTheme = PRESENTATION_THEMES[themeKey] || PRESENTATION_THEMES.whiteboard;
   const currentSlide = slides[currentSlideIndex];
@@ -222,18 +240,18 @@ export default function SlidePresenter({
   return (
     <div
       ref={presenterRef}
-      className={`min-h-screen flex flex-col justify-between select-none transition-colors duration-300 ${currentTheme.bg} ${
-        isFullscreen ? 'p-4 sm:p-8' : 'rounded-3xl border shadow-xl p-4 sm:p-8 my-4'
+      className={`min-h-[90vh] flex flex-col justify-between select-none transition-colors duration-300 relative ${currentTheme.bg} ${
+        isFullscreen ? 'p-4 sm:p-8 h-screen w-screen overflow-hidden' : 'rounded-3xl border shadow-xl p-4 sm:p-8 my-4'
       }`}
     >
       {/* Top Bar / Presentation Controls */}
-      <header className={`flex items-center justify-between gap-3 px-4 py-3 rounded-2xl backdrop-blur-md border ${currentTheme.barBg} shadow-sm z-20`}>
+      <header className={`flex items-center justify-between gap-3 px-4 py-2.5 rounded-2xl backdrop-blur-md border ${currentTheme.barBg} shadow-sm z-20 shrink-0`}>
         {/* Left: Back & Title */}
         <div className="flex items-center gap-3">
           <button
             type="button"
             onClick={onBack}
-            className="p-2 rounded-xl hover:bg-black/5 dark:hover:bg-white/10 transition-colors flex items-center gap-1.5 text-xs font-semibold"
+            className="p-2 rounded-xl hover:bg-black/5 dark:hover:bg-white/10 transition-colors flex items-center gap-1.5 text-xs font-semibold cursor-pointer"
             title="Exit Presentation"
           >
             <ArrowLeft className="w-4 h-4" />
@@ -241,21 +259,22 @@ export default function SlidePresenter({
           </button>
 
           <div className="border-l border-slate-300 dark:border-slate-700 pl-3">
-            <h2 className="text-xs sm:text-sm font-bold truncate max-w-[200px] sm:max-w-md">
-              {lang === 'ml' ? chapter.title_ml : chapter.title}
+            <h2 className="text-xs sm:text-sm font-bold truncate max-w-[180px] sm:max-w-md">
+              {lang === 'ml' && chapter.title_ml ? chapter.title_ml : chapter.title}
             </h2>
             <p className="text-[10px] opacity-70 truncate">
-              {currentClass?.title} • {lang === 'ml' ? currentSubject?.name_ml : currentSubject?.name}
+              {currentClass?.title ? `${currentClass.title} • ` : ''}
+              {currentSubject?.name ? `${lang === 'ml' && currentSubject.name_ml ? currentSubject.name_ml : currentSubject.name}` : 'Classroom Presentation'}
             </p>
           </div>
         </div>
 
-        {/* Center: Slide Counter */}
+        {/* Center: Slide Counter & Overview */}
         <div className="flex items-center gap-2">
           <button
             type="button"
             onClick={() => setShowOverview(true)}
-            className="flex items-center gap-1.5 px-3 py-1 text-xs font-bold rounded-lg hover:bg-black/5 dark:hover:bg-white/10 transition-colors border border-transparent hover:border-slate-300 dark:hover:border-slate-700"
+            className="flex items-center gap-1.5 px-3 py-1 text-xs font-bold rounded-lg hover:bg-black/5 dark:hover:bg-white/10 transition-colors border border-transparent hover:border-slate-300 dark:hover:border-slate-700 cursor-pointer"
             title="Open Slide Overview (O)"
           >
             <Layers className="w-3.5 h-3.5 text-indigo-500" />
@@ -265,25 +284,27 @@ export default function SlidePresenter({
           </button>
         </div>
 
-        {/* Right: Language Switcher, Theme & Fullscreen */}
-        <div className="flex items-center gap-2">
+        {/* Right: Language Switcher, Teacher Tip, Theme, Zoom & Fullscreen */}
+        <div className="flex items-center gap-1.5 sm:gap-2">
           
-          {/* Quick Language Toggle */}
-          <button
-            type="button"
-            onClick={() => setLang((prev) => (prev === 'ml' ? 'en' : 'ml'))}
-            className="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl border border-indigo-500/30 bg-indigo-500/10 hover:bg-indigo-500/20 text-xs font-bold transition-all"
-            title="Switch Medium (Malayalam / English) - Key: M"
-          >
-            <Languages className="w-3.5 h-3.5" />
-            <span>{lang === 'ml' ? 'മലയാളം' : 'English'}</span>
-          </button>
+          {/* Dual-Medium Toggle (shown if dual versions exist) */}
+          {hasDualFiles && (
+            <button
+              type="button"
+              onClick={() => setLang((prev) => (prev === 'ml' ? 'en' : 'ml'))}
+              className="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl border border-indigo-500/30 bg-indigo-500/10 hover:bg-indigo-500/20 text-xs font-bold transition-all cursor-pointer"
+              title="Switch Medium (Malayalam / English) - Key: M"
+            >
+              <Languages className="w-3.5 h-3.5" />
+              <span>{lang === 'ml' ? 'മലയാളം' : 'English'}</span>
+            </button>
+          )}
 
           {/* Teacher Tip Toggle */}
           <button
             type="button"
             onClick={() => setShowTeacherTip((prev) => !prev)}
-            className={`p-2 rounded-xl transition-all ${
+            className={`p-2 rounded-xl transition-all cursor-pointer ${
               showTeacherTip
                 ? 'bg-amber-400 text-slate-900 shadow-md ring-2 ring-amber-300'
                 : 'hover:bg-black/5 dark:hover:bg-white/10 opacity-80'
@@ -294,13 +315,13 @@ export default function SlidePresenter({
           </button>
 
           {/* Theme Dropdown / Switcher */}
-          <div className="hidden md:flex items-center bg-black/5 dark:bg-white/5 p-0.5 rounded-lg border border-slate-300 dark:border-slate-700">
+          <div className="hidden lg:flex items-center bg-black/5 dark:bg-white/5 p-0.5 rounded-lg border border-slate-300 dark:border-slate-700">
             {Object.values(PRESENTATION_THEMES).map((thm) => (
               <button
                 key={thm.id}
                 type="button"
                 onClick={() => setThemeKey(thm.id)}
-                className={`px-2 py-1 text-[10px] font-semibold rounded ${
+                className={`px-2 py-1 text-[10px] font-semibold rounded cursor-pointer ${
                   themeKey === thm.id
                     ? 'bg-white dark:bg-slate-800 shadow-xs'
                     : 'opacity-60 hover:opacity-100'
@@ -315,7 +336,7 @@ export default function SlidePresenter({
           <button
             type="button"
             onClick={() => setFontSizeLevel((prev) => (prev + 1) % 3)}
-            className="p-2 rounded-xl hover:bg-black/5 dark:hover:bg-white/10 opacity-80"
+            className="p-2 rounded-xl hover:bg-black/5 dark:hover:bg-white/10 opacity-80 cursor-pointer"
             title="Adjust Slide Font Size"
           >
             <ZoomIn className="w-4 h-4" />
@@ -325,7 +346,7 @@ export default function SlidePresenter({
           <button
             type="button"
             onClick={toggleFullscreen}
-            className="p-2 rounded-xl hover:bg-black/5 dark:hover:bg-white/10 transition-colors"
+            className="p-2 rounded-xl hover:bg-black/5 dark:hover:bg-white/10 transition-colors cursor-pointer"
             title={isFullscreen ? 'Exit Fullscreen (F)' : 'Enter Fullscreen (F)'}
           >
             {isFullscreen ? <Minimize2 className="w-4 h-4" /> : <Maximize2 className="w-4 h-4" />}
@@ -334,8 +355,8 @@ export default function SlidePresenter({
         </div>
       </header>
 
-      {/* Main Slide Area */}
-      <main className="flex-1 flex flex-col justify-center items-center py-6 px-2 sm:px-8 w-full max-w-5xl mx-auto overflow-y-auto">
+      {/* Main Slide Presentation Area with strict overflow & spacing handling */}
+      <main className="flex-1 flex flex-col justify-center items-center py-4 px-2 sm:px-6 w-full max-w-5xl mx-auto overflow-hidden">
         {loading ? (
           <div className="text-center space-y-3 py-16">
             <div className="w-10 h-10 border-4 border-indigo-500 border-t-transparent rounded-full animate-spin mx-auto" />
@@ -354,18 +375,19 @@ export default function SlidePresenter({
             </button>
           </div>
         ) : currentSlide ? (
-          <div className={`w-full bg-transparent rounded-3xl p-6 sm:p-12 transition-all duration-300 animate-fadeIn ${fontSizes[fontSizeLevel]}`}>
+          /* Slide Card with internal smooth scrolling for overflow-safe presentation */
+          <div className={`w-full max-h-[calc(80vh-80px)] overflow-y-auto px-4 sm:px-10 py-6 sm:py-8 rounded-3xl transition-all duration-300 animate-fadeIn ${fontSizes[fontSizeLevel]}`}>
             
             {/* Markdown rendered slide */}
-            <article className="prose prose-slate dark:prose-invert max-w-none prose-headings:font-bold prose-h1:text-3xl sm:prose-h1:text-5xl prose-h2:text-2xl sm:prose-h2:text-4xl prose-p:leading-relaxed prose-li:leading-relaxed prose-table:my-4 prose-th:px-4 prose-th:py-2 prose-td:px-4 prose-td:py-2">
+            <article className="prose prose-slate dark:prose-invert max-w-none prose-headings:font-bold prose-h1:text-2xl sm:prose-h1:text-4xl prose-h2:text-xl sm:prose-h2:text-3xl prose-p:leading-relaxed prose-li:leading-relaxed prose-table:my-4 prose-th:px-4 prose-th:py-2 prose-td:px-4 prose-td:py-2">
               <ReactMarkdown remarkPlugins={[remarkGfm]}>
                 {currentSlide.rawContent}
               </ReactMarkdown>
             </article>
 
-            {/* Teacher Tips Drawer (if toggled on or if slide has notes) */}
+            {/* Teacher Tips Drawer */}
             {showTeacherTip && (
-              <aside className="mt-8 p-4 sm:p-5 rounded-2xl bg-amber-500/10 border border-amber-500/30 text-amber-900 dark:text-amber-200 text-xs sm:text-sm animate-fadeIn flex items-start gap-3">
+              <aside className="mt-6 p-4 sm:p-5 rounded-2xl bg-amber-500/10 border border-amber-500/30 text-amber-900 dark:text-amber-200 text-xs sm:text-sm animate-fadeIn flex items-start gap-3">
                 <Lightbulb className="w-5 h-5 text-amber-500 shrink-0 mt-0.5" />
                 <div>
                   <h4 className="font-bold mb-1">
@@ -393,7 +415,7 @@ export default function SlidePresenter({
       </main>
 
       {/* Bottom Bar: Navigation & Progress */}
-      <footer className="space-y-3 z-20">
+      <footer className="space-y-2.5 z-20 shrink-0">
         {/* Progress Bar */}
         <div className="w-full bg-black/10 dark:bg-white/10 h-1.5 rounded-full overflow-hidden">
           <div
@@ -410,19 +432,34 @@ export default function SlidePresenter({
             type="button"
             onClick={goToPrevSlide}
             disabled={currentSlideIndex === 0}
-            className="flex items-center gap-1.5 px-4 py-2.5 rounded-xl font-bold text-xs sm:text-sm transition-all disabled:opacity-30 disabled:cursor-not-allowed hover:bg-black/5 dark:hover:bg-white/10"
+            className="flex items-center gap-1.5 px-4 py-2 rounded-xl font-bold text-xs sm:text-sm transition-all disabled:opacity-30 disabled:cursor-not-allowed hover:bg-black/5 dark:hover:bg-white/10 cursor-pointer"
           >
             <ChevronLeft className="w-5 h-5" />
             <span>Previous</span>
           </button>
 
-          {/* Keyboard hints */}
-          <div className="hidden sm:flex items-center gap-3 text-[11px] opacity-60">
+          {/* Keyboard hints & WhatsApp share */}
+          <div className="hidden sm:flex items-center gap-3 text-[11px] opacity-70">
             <span>Use <kbd className="px-1.5 py-0.5 rounded border border-current text-[10px]">←</kbd> <kbd className="px-1.5 py-0.5 rounded border border-current text-[10px]">→</kbd> or <kbd className="px-1.5 py-0.5 rounded border border-current text-[10px]">Space</kbd></span>
             <span>•</span>
             <span><kbd className="px-1.5 py-0.5 rounded border border-current text-[10px]">F</kbd> Fullscreen</span>
+            {hasDualFiles && (
+              <>
+                <span>•</span>
+                <span><kbd className="px-1.5 py-0.5 rounded border border-current text-[10px]">M</kbd> Medium</span>
+              </>
+            )}
             <span>•</span>
-            <span><kbd className="px-1.5 py-0.5 rounded border border-current text-[10px]">M</kbd> Medium</span>
+            <a
+              href={WHATSAPP_CONTRIBUTOR_URL}
+              target="_blank"
+              rel="noreferrer"
+              className="inline-flex items-center gap-1 text-emerald-600 dark:text-emerald-400 hover:underline"
+              title="Share notes or feedback via WhatsApp"
+            >
+              <MessageCircle className="w-3.5 h-3.5" />
+              <span>Share Notes</span>
+            </a>
           </div>
 
           {/* Next Button */}
@@ -430,7 +467,7 @@ export default function SlidePresenter({
             type="button"
             onClick={goToNextSlide}
             disabled={currentSlideIndex >= slides.length - 1}
-            className="flex items-center gap-1.5 px-5 py-2.5 rounded-xl font-bold text-xs sm:text-sm bg-indigo-600 hover:bg-indigo-700 text-white shadow-md shadow-indigo-600/20 transition-all disabled:opacity-30 disabled:cursor-not-allowed disabled:bg-slate-400"
+            className="flex items-center gap-1.5 px-5 py-2 rounded-xl font-bold text-xs sm:text-sm bg-indigo-600 hover:bg-indigo-700 text-white shadow-md shadow-indigo-600/20 transition-all disabled:opacity-30 disabled:cursor-not-allowed disabled:bg-slate-400 cursor-pointer"
           >
             <span>Next</span>
             <ChevronRight className="w-5 h-5" />

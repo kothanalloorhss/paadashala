@@ -6,33 +6,43 @@ Live Deployment: [https://kothanalloorhss.github.io/paadashala/](https://kothana
 
 ---
 
-## 🌟 Key Features
+## 🌟 Key Features & Workflow
 
-1. **Intuitive Hierarchical Navigation**:
-   - **Home Page**: Displays classes (Class 5 to Class 10 / SSLC) with curriculum metadata and topic badges.
-   - **Class View**: Shows available subjects (Physics, Chemistry, Biology, Mathematics, Social Science, Basic Science).
+1. **Hierarchy & Flexible Curriculum**:
+   - **Home Page**: Displays classes from Class 5 to Class 10 (SSLC).
+   - **Class View**: Displays subjects suited to each level (Science, Mathematics, Languages, Social Science).
+   - **Flexible Subject Structure**:
+     - **Languages (Malayalam, English)**: Literary units, prose, poetry, author profiles, and vocabulary without rigid templates.
+     - **Science (Physics, Chemistry, Biology)**: Concepts, experimental observations, and formulas.
+     - **Mathematics**: Step-by-step theorems and arithmetic progressions.
    - **Subject View**: Lists syllabus chapters with duration, topics covered, and slide counts.
    - **Slide Presentation View**: Launches an interactive, distraction-free slide deck parsed directly from Markdown (`.md`).
+   - **Dual-Medium Toggle**: Seamless switcher between **Malayalam** and **English** versions whenever available without losing active slide position.
 
-2. **Dual-Medium / Bilingual Support (മലയാളം & English)**:
-   - Each chapter contains dedicated Markdown notes in both **Malayalam** and **English**.
-   - Switch language at any time with the top bar toggle (`M` key) without losing your current slide position.
+2. **Paste & Present Mode (with AI Prompt)**:
+   - Paste any Markdown notes and present immediately in the browser on a smartboard or projector.
+   - **Ready-to-Copy AI Prompt**: A built-in, 1-click prompt template designed for teachers to feed their textbook pages/notes to ChatGPT, Gemini, or Claude.
+   - **Step-by-step Guidance**: Explains how to provide the subject, chapter name, and language medium to the AI.
+   - **Local Personal Notes**: Teachers can save their pasted presentations locally in their browser (`localStorage`) for quick access in classrooms anytime.
 
-3. **Classroom Slide Presentation Engine**:
-   - **Markdown-Powered**: Uses standard markdown (`---` slide delimiters, lists, tables, callouts, formulas).
-   - **Presentation / Fullscreen Mode (`F` key)**: One-click native fullscreen for smartboards and projectors.
-   - **Slide Navigation**: Next / Previous buttons, progress bar, and keyboard shortcuts (`Arrow` keys, `Space`, `PageUp/Down`).
-   - **Slide Overview Modal (`O` key)**: Visual thumbnail selector to jump to any slide instantly.
-   - **Teacher Notes & Pedagogical Tips (`T` key)**: Collapsible drawer for discussion prompts and classroom activities.
-   - **Classroom Themes**: Whiteboard (Clean Light), Smartboard (Dark Slate), and Chalkboard (Classic Green).
-   - **Adjustable Text Size**: Easy-to-read typography for backbench students.
+3. **Smartboard & Classroom Slide Presentation Engine**:
+   - **Markdown-Driven Slides**: Slides separated with `---` delimiters, supporting tables, LaTeX mathematical equations, callouts, and bullet points.
+   - **Presentation / Fullscreen Mode (<kbd>F</kbd>)**: Native browser fullscreen mode with zero distractions.
+   - **Slide Navigation**: Next / Previous buttons, animated progress bar, and keyboard shortcuts (<kbd>→</kbd>, <kbd>←</kbd>, <kbd>Space</kbd>).
+   - **Slide Overview Modal (<kbd>O</kbd>)**: Thumbnail drawer to jump directly to any slide.
+   - **Teacher Notes & Pedagogical Tips (<kbd>T</kbd>)**: Collapsible drawer for discussion prompts and classroom activities.
+   - **Classroom Display Themes**: Whiteboard (Clean Light), Smartboard (Midnight Navy), and Chalkboard (Classic Green).
+   - **Overflow & Spacing Protection**: Strict vertical height budgeting and smooth scrolling so long text never hides navigation buttons or spills outside slide boundaries.
 
-4. **Global Curriculum Search (`Ctrl + K`)**:
-   - Search across classes, subjects, chapters, and topics in both Malayalam and English.
+4. **WhatsApp Collaboration Link**:
+   - Quick WhatsApp link (`https://wa.me/YOUR_NUMBER`) for teachers and students who want to share notes or collaborate on slide decks.
+
+5. **Global Curriculum Search (<kbd>Ctrl + K</kbd>)**:
+   - Instant search across classes, subjects, chapters, and topics in both Malayalam and English.
 
 ---
 
-## 📂 Simple & Organized Project Structure
+## 📂 Project Structure
 
 ```
 paadashala/
@@ -46,13 +56,11 @@ paadashala/
 │       └── notes/                  # Markdown curriculum notes by class & subject
 │           ├── class_10/
 │           │   ├── physics/
-│           │   │   ├── ch01_electric_current_en.md
-│           │   │   ├── ch01_electric_current_ml.md
-│           │   │   ├── ch02_magnetic_effect_en.md
-│           │   │   └── ch02_magnetic_effect_ml.md
 │           │   ├── chemistry/
 │           │   ├── biology/
-│           │   └── maths/
+│           │   ├── maths/
+│           │   ├── malayalam/
+│           │   └── english/
 │           ├── class_09/
 │           ├── class_08/
 │           ├── class_07/
@@ -60,15 +68,16 @@ paadashala/
 │           └── class_05/
 ├── src/
 │   ├── components/
-│   │   ├── Navbar.jsx              # Header with search, medium toggle & theme
+│   │   ├── Navbar.jsx              # Header with search, Paste & Present, WhatsApp & theme
 │   │   ├── Breadcrumb.jsx          # Accessible breadcrumb trail
-│   │   ├── ClassGrid.jsx           # Class selector view
+│   │   ├── ClassGrid.jsx           # Class selector view with Paste & Present banner
 │   │   ├── SubjectGrid.jsx         # Subject selector view
 │   │   ├── ChapterList.jsx         # Chapter listing view
 │   │   ├── SlidePresenter.jsx      # Slide presentation view & controls
 │   │   ├── SlideOverviewModal.jsx  # Slide thumbnail drawer
 │   │   ├── GlobalSearchModal.jsx   # Ctrl+K curriculum search
-│   │   └── LanguageSwitcher.jsx    # Bilingual medium toggle
+│   │   ├── LanguageSwitcher.jsx    # Bilingual medium toggle
+│   │   └── PasteAndPresent.jsx     # Paste & Present mode with ready-to-copy AI prompt
 │   ├── data/
 │   │   └── embeddedCatalog.js      # Embedded fallback catalog
 │   ├── utils/
@@ -84,35 +93,33 @@ paadashala/
 
 ---
 
-## 🚀 How to Run Locally
+## ⌨️ Presentation Keyboard Shortcuts Reference
 
-### 1. Install Dependencies
-```bash
-npm install
-```
-
-### 2. Start the Local Development Server
-```bash
-npm run dev
-```
-Open your browser at `http://localhost:5173`.
-
-### 3. Build for Production
-```bash
-npm run build
-```
-Production assets are generated in the `dist/` directory.
+| Shortcut | Action |
+| :--- | :--- |
+| <kbd>→</kbd> / <kbd>Space</kbd> / <kbd>PageDown</kbd> | Next slide |
+| <kbd>←</kbd> / <kbd>PageUp</kbd> | Previous slide |
+| <kbd>F</kbd> | Toggle Fullscreen / Presentation Mode |
+| <kbd>M</kbd> / <kbd>L</kbd> | Quick toggle Medium (മലയാളം / English) |
+| <kbd>O</kbd> | Open Slide Overview grid modal |
+| <kbd>T</kbd> | Toggle Teacher Tips & Pedagogical Notes |
+| <kbd>Ctrl + K</kbd> | Open Global Curriculum Search |
+| <kbd>Esc</kbd> | Close modals / Exit fullscreen |
 
 ---
 
-## 📝 How to Add New Chapters or Notes
+## 🚀 How to Run Locally
 
-1. Create your Markdown note file under `public/content/notes/class_XX/<subject>/`:
-   - For English: `chapter_name_en.md`
-   - For Malayalam: `chapter_name_ml.md`
-2. Separate slides using `---` (three hyphens on a line by itself).
-3. Register the new chapter in `public/content/catalog.json` under `chapters["class_XX_<subject>"]`.
-4. Commit and push to `main` — GitHub Actions will automatically rebuild and deploy to GitHub Pages!
+```bash
+# 1. Install dependencies
+npm install
+
+# 2. Start local development server
+npm run dev
+
+# 3. Build for production
+npm run build
+```
 
 ---
 

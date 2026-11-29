@@ -1,21 +1,30 @@
 import React, { useState, useEffect } from 'react';
-import Navbar from './components/Navbar';
+import Navbar, { WHATSAPP_CONTACT_URL } from './components/Navbar';
 import Breadcrumb from './components/Breadcrumb';
 import ClassGrid from './components/ClassGrid';
 import SubjectGrid from './components/SubjectGrid';
 import ChapterList from './components/ChapterList';
 import SlidePresenter from './components/SlidePresenter';
+import PasteAndPresent from './components/PasteAndPresent';
 import GlobalSearchModal from './components/GlobalSearchModal';
 import { defaultCatalog } from './data/embeddedCatalog';
 
+function WhatsAppIcon({ className = "w-4 h-4" }) {
+  return (
+    <svg className={className} fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z"/>
+    </svg>
+  );
+}
+
 export default function App() {
   const [catalog, setCatalog] = useState(defaultCatalog);
-  const [currentLang, setCurrentLang] = useState('ml'); // Default to Malayalam, switchable anytime
+  const [currentLang, setCurrentLang] = useState('ml');
   const [darkMode, setDarkMode] = useState(false);
   const [isSearchOpen, setIsSearchOpen] = useState(false);
 
   // Navigation State
-  // view: 'home' | 'class' | 'subject' | 'presentation'
+  // view: 'home' | 'class' | 'subject' | 'presentation' | 'paste'
   const [view, setView] = useState('home');
   const [selectedClassId, setSelectedClassId] = useState(null);
   const [selectedSubjectId, setSelectedSubjectId] = useState(null);
@@ -57,15 +66,21 @@ export default function App() {
     localStorage.setItem('padashala_lang', nextLang);
   };
 
-  // Synchronize state with URL parameters for direct linkability
+  // Synchronize state with URL parameters
   useEffect(() => {
     const params = new URLSearchParams(window.location.search);
+    const mode = params.get('mode');
     const cls = params.get('cls');
     const sub = params.get('sub');
     const ch = params.get('ch');
     const l = params.get('lang');
 
     if (l) setCurrentLang(l);
+
+    if (mode === 'paste') {
+      setView('paste');
+      return;
+    }
 
     if (cls && catalog.classes.some((c) => c.id === cls)) {
       setSelectedClassId(cls);
@@ -89,12 +104,14 @@ export default function App() {
   }, [catalog]);
 
   // Update URL helper
-  const updateUrl = (newView, cls, sub, ch) => {
+  const updateUrl = (newView, cls, sub, ch, extraMode) => {
     const url = new URL(window.location.href);
     url.searchParams.delete('cls');
     url.searchParams.delete('sub');
     url.searchParams.delete('ch');
+    url.searchParams.delete('mode');
 
+    if (extraMode) url.searchParams.set('mode', extraMode);
     if (cls) url.searchParams.set('cls', cls);
     if (sub) url.searchParams.set('sub', sub);
     if (ch) url.searchParams.set('ch', ch.id || ch);
@@ -136,7 +153,19 @@ export default function App() {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
-  const handleNavigateBreadcrumb = (target, payload) => {
+  const handleOpenPasteAndPresent = () => {
+    setView('paste');
+    updateUrl('paste', null, null, null, 'paste');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  const handleCustomPresent = (customChapter) => {
+    setSelectedChapter(customChapter);
+    setView('presentation');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  const handleNavigateBreadcrumb = (target) => {
     if (target === 'home') {
       handleGoHome();
     } else if (target === 'class') {
@@ -151,7 +180,7 @@ export default function App() {
     }
   };
 
-  // Active object references
+  // Active references
   const currentClass = catalog.classes.find((c) => c.id === selectedClassId);
   const subjectsForClass = selectedClassId ? catalog.subjects[selectedClassId] || [] : [];
   const currentSubject = subjectsForClass.find((s) => s.id === selectedSubjectId);
@@ -160,34 +189,42 @@ export default function App() {
 
   // Construct breadcrumbs
   const breadcrumbs = [];
-  if (currentClass) {
+  if (view === 'paste') {
     breadcrumbs.push({
-      label: currentLang === 'ml' ? currentClass.title_ml : currentClass.title,
-      target: 'class'
+      label: currentLang === 'ml' ? 'പേസ്റ്റ് & പ്രസന്റ്' : 'Paste & Present',
+      target: 'paste'
     });
-  }
-  if (currentSubject) {
-    breadcrumbs.push({
-      label: currentLang === 'ml' ? currentSubject.name_ml : currentSubject.name,
-      target: 'subject'
-    });
-  }
-  if (selectedChapter) {
-    breadcrumbs.push({
-      label: currentLang === 'ml' ? selectedChapter.title_ml : selectedChapter.title,
-      target: 'presentation'
-    });
+  } else {
+    if (currentClass) {
+      breadcrumbs.push({
+        label: currentLang === 'ml' ? currentClass.title_ml : currentClass.title,
+        target: 'class'
+      });
+    }
+    if (currentSubject) {
+      breadcrumbs.push({
+        label: currentLang === 'ml' ? currentSubject.name_ml : currentSubject.name,
+        target: 'subject'
+      });
+    }
+    if (selectedChapter && !selectedChapter.rawMarkdown) {
+      breadcrumbs.push({
+        label: currentLang === 'ml' && selectedChapter.title_ml ? selectedChapter.title_ml : selectedChapter.title,
+        target: 'presentation'
+      });
+    }
   }
 
   return (
     <div className="min-h-screen bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100 flex flex-col font-sans transition-colors duration-200">
       
-      {/* Top Navbar (hidden when in slide presentation to maximize screen real estate, or compact) */}
+      {/* Top Navbar */}
       {view !== 'presentation' && (
         <Navbar
           currentLang={currentLang}
           onToggleLang={toggleLang}
           onOpenSearch={() => setIsSearchOpen(true)}
+          onOpenPasteAndPresent={handleOpenPasteAndPresent}
           darkMode={darkMode}
           onToggleDarkMode={toggleDarkMode}
           onGoHome={handleGoHome}
@@ -209,6 +246,7 @@ export default function App() {
             subjectsByClass={catalog.subjects}
             currentLang={currentLang}
             onSelectClass={handleSelectClass}
+            onOpenPasteAndPresent={handleOpenPasteAndPresent}
           />
         )}
 
@@ -229,10 +267,19 @@ export default function App() {
             chapters={chaptersForSubject}
             currentLang={currentLang}
             onSelectChapter={handleSelectChapter}
+            onOpenPasteAndPresent={handleOpenPasteAndPresent}
             onBack={() => {
               setView('class');
               setSelectedSubjectId(null);
             }}
+          />
+        )}
+
+        {view === 'paste' && (
+          <PasteAndPresent
+            onPresent={handleCustomPresent}
+            onBack={handleGoHome}
+            currentLang={currentLang}
           />
         )}
 
@@ -243,12 +290,13 @@ export default function App() {
             currentSubject={currentSubject}
             initialLang={currentLang}
             onBack={() => {
-              if (selectedSubjectId) {
+              if (selectedChapter.rawMarkdown) {
+                setView('paste');
+              } else if (selectedSubjectId) {
                 setView('subject');
               } else {
                 handleGoHome();
               }
-              updateUrl('subject', selectedClassId, selectedSubjectId, null);
             }}
           />
         )}
@@ -266,10 +314,24 @@ export default function App() {
                 Modern slide presentation system designed for smartboards, projectors, and mobile learning.
               </p>
             </div>
-            <div className="flex items-center gap-4">
-              <span>Classes 5 – 10</span>
+            <div className="flex flex-wrap items-center gap-4">
+              <button
+                type="button"
+                onClick={handleOpenPasteAndPresent}
+                className="hover:text-indigo-600 dark:hover:text-indigo-400 font-medium underline cursor-pointer"
+              >
+                Paste & Present
+              </button>
               <span>•</span>
-              <span>Bilingual (മലയാളം / English)</span>
+              <a
+                href={WHATSAPP_CONTACT_URL}
+                target="_blank"
+                rel="noreferrer"
+                className="inline-flex items-center gap-1 text-emerald-600 dark:text-emerald-400 hover:underline font-semibold"
+              >
+                <WhatsAppIcon className="w-3.5 h-3.5" />
+                <span>WhatsApp Collaboration</span>
+              </a>
               <span>•</span>
               <a
                 href="https://github.com/kothanalloorhss/paadashala"
@@ -277,7 +339,7 @@ export default function App() {
                 rel="noreferrer"
                 className="hover:text-indigo-600 dark:hover:text-indigo-400 font-medium underline"
               >
-                GitHub Repository
+                GitHub Repo
               </a>
             </div>
           </div>
