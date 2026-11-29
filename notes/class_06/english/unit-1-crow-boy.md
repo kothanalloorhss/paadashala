@@ -1,4 +1,5 @@
 # Crow Boy
+### Class 6 English • Unit 1
 **Author:** Taro Yashima
 
 ---
@@ -15,6 +16,8 @@
 * **Ascended** - മുകളിലേക്ക് കയറി (went up or climbed)
 * **Charcoal** - കരി (dark, black material used for drawing/fuel)
 * **Imitate** - അനുകരിക്കുക (to copy sounds or actions)
+
+💡 **Teacher Tip:** Ask students to pronounce each word aloud and match the Malayalam meaning.
 
 ---
 
@@ -47,7 +50,7 @@
 
 ---
 
-## 3. Story Map
+## 3. Story Map: Crow Boy
 
 * **Title of the story:** Crow Boy
 * **Author:** Taro Yashima
@@ -92,5 +95,3 @@ A **Thank-You Note** is a short, friendly message written to show gratitude to s
 > 
 > Best regards,  
 > Sharath
-```[cite: 165, 166, 167, 168, 169, 170, 171]
-

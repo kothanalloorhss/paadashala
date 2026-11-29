@@ -4,8 +4,8 @@
   "version": "1.0.0",
   "type": "module",
   "scripts": {
-    "dev": "vite",
-    "build": "cp -rn notes/* public/content/notes/ 2>/dev/null || true && vite build",
+    "dev": "node scripts/update_catalog.js && vite",
+    "build": "node scripts/update_catalog.js && vite build",
     "preview": "vite preview"
   },
   "dependencies": {
