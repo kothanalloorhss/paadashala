@@ -68,9 +68,37 @@ export default function SlidePresenter({
 
   const [isFullscreen, setIsFullscreen] = useState(false);
   const [showOverview, setShowOverview] = useState(false);
-  const [showTeacherTip, setShowTeacherTip] = useState(false);
-  const [themeKey, setThemeKey] = useState('whiteboard');
-  const [fontSizeLevel, setFontSizeLevel] = useState(1); // 0: standard, 1: large, 2: extra-large
+  const [showTeacherTip, setShowTeacherTip] = useState(() => {
+    return localStorage.getItem('padashala_show_teachertip') === 'true';
+  });
+  const [themeKey, setThemeKey] = useState(() => {
+    return localStorage.getItem('padashala_board_theme') || 'whiteboard';
+  });
+  const [fontSizeLevel, setFontSizeLevel] = useState(() => {
+    const saved = localStorage.getItem('padashala_font_size');
+    return saved !== null ? parseInt(saved, 10) : 1; // 0: standard, 1: large, 2: extra-large
+  });
+
+  const handleSetThemeKey = (newTheme) => {
+    setThemeKey(newTheme);
+    localStorage.setItem('padashala_board_theme', newTheme);
+  };
+
+  const handleToggleFontSize = () => {
+    setFontSizeLevel((prev) => {
+      const next = (prev + 1) % 3;
+      localStorage.setItem('padashala_font_size', next.toString());
+      return next;
+    });
+  };
+
+  const handleToggleTeacherTip = () => {
+    setShowTeacherTip((prev) => {
+      const next = !prev;
+      localStorage.setItem('padashala_show_teachertip', next.toString());
+      return next;
+    });
+  };
 
   const presenterRef = useRef(null);
 
@@ -109,7 +137,15 @@ export default function SlidePresenter({
       setError(null);
 
       try {
-        const response = await fetch(currentFilePath);
+        // Cache-busting query to always fetch the latest version of uploaded/edited notes
+        const fetchUrl = `${currentFilePath}${currentFilePath.includes('?') ? '&' : '?'}v=${Date.now()}`;
+        const response = await fetch(fetchUrl, {
+          cache: 'no-cache',
+          headers: {
+            'Cache-Control': 'no-cache, no-store, must-revalidate',
+            'Pragma': 'no-cache'
+          }
+        });
         if (!response.ok) {
           throw new Error(`Failed to load slide deck (HTTP ${response.status})`);
         }
@@ -201,7 +237,7 @@ export default function SlidePresenter({
         case 't':
         case 'T':
           e.preventDefault();
-          setShowTeacherTip((prev) => !prev);
+          handleToggleTeacherTip();
           break;
         case 'm':
         case 'M':
@@ -303,7 +339,7 @@ export default function SlidePresenter({
           {/* Teacher Tip Toggle */}
           <button
             type="button"
-            onClick={() => setShowTeacherTip((prev) => !prev)}
+            onClick={handleToggleTeacherTip}
             className={`p-2 rounded-xl transition-all cursor-pointer ${
               showTeacherTip
                 ? 'bg-amber-400 text-slate-900 shadow-md ring-2 ring-amber-300'
@@ -320,7 +356,7 @@ export default function SlidePresenter({
               <button
                 key={thm.id}
                 type="button"
-                onClick={() => setThemeKey(thm.id)}
+                onClick={() => handleSetThemeKey(thm.id)}
                 className={`px-2 py-1 text-[10px] font-semibold rounded cursor-pointer ${
                   themeKey === thm.id
                     ? 'bg-white dark:bg-slate-800 shadow-xs'
@@ -335,7 +371,7 @@ export default function SlidePresenter({
           {/* Font Size controls */}
           <button
             type="button"
-            onClick={() => setFontSizeLevel((prev) => (prev + 1) % 3)}
+            onClick={handleToggleFontSize}
             className="p-2 rounded-xl hover:bg-black/5 dark:hover:bg-white/10 opacity-80 cursor-pointer"
             title="Adjust Slide Font Size"
           >

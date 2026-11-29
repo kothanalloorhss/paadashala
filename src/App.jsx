@@ -22,6 +22,57 @@ export default function App() {
   const [currentLang, setCurrentLang] = useState('ml');
   const [darkMode, setDarkMode] = useState(false);
   const [isSearchOpen, setIsSearchOpen] = useState(false);
+  const [isRefreshing, setIsRefreshing] = useState(false);
+  const [lastUpdatedTime, setLastUpdatedTime] = useState(null);
+
+  // Dynamic Catalog Fetcher & Live Synchronizer
+  const fetchLatestCatalog = async (silent = true) => {
+    if (!silent) setIsRefreshing(true);
+    try {
+      const basePath = import.meta.env.BASE_URL || '/';
+      const cleanBase = basePath.endsWith('/') ? basePath : basePath + '/';
+      const catalogUrl = `${cleanBase}content/catalog.json?v=${Date.now()}`;
+      
+      const res = await fetch(catalogUrl, {
+        cache: 'no-cache',
+        headers: {
+          'Cache-Control': 'no-cache, no-store, must-revalidate',
+          'Pragma': 'no-cache'
+        }
+      });
+
+      if (res.ok) {
+        const freshCatalog = await res.json();
+        setCatalog(freshCatalog);
+        setLastUpdatedTime(new Date());
+      }
+    } catch (err) {
+      console.warn('Could not fetch remote catalog, using bundled catalog:', err);
+    } finally {
+      if (!silent) setIsRefreshing(false);
+    }
+  };
+
+  // 1. Fetch latest catalog immediately on load & poll periodically for new uploads/changes
+  useEffect(() => {
+    fetchLatestCatalog(true);
+
+    // Check for new uploads every 20 seconds, and when tab regains focus
+    const interval = setInterval(() => {
+      fetchLatestCatalog(true);
+    }, 20000);
+
+    const handleFocus = () => {
+      fetchLatestCatalog(true);
+    };
+
+    window.addEventListener('focus', handleFocus);
+
+    return () => {
+      clearInterval(interval);
+      window.removeEventListener('focus', handleFocus);
+    };
+  }, []);
 
   // Navigation State
   // view: 'home' | 'class' | 'subject' | 'presentation' | 'paste'
@@ -228,6 +279,8 @@ export default function App() {
           darkMode={darkMode}
           onToggleDarkMode={toggleDarkMode}
           onGoHome={handleGoHome}
+          onRefreshContent={() => fetchLatestCatalog(false)}
+          isRefreshing={isRefreshing}
         />
       )}
 
