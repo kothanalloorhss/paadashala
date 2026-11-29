@@ -230,19 +230,19 @@ export default function SlidePresenter({
   const currentSlide = slides[currentSlideIndex];
   const progressPercent = slides.length > 0 ? ((currentSlideIndex + 1) / slides.length) * 100 : 0;
 
-  // Font size classes
+  // Font size classes with generous scaling and balanced line-heights
   const fontSizes = [
     'text-base sm:text-lg',
-    'text-lg sm:text-xl',
-    'text-xl sm:text-2xl'
+    'text-lg sm:text-xl lg:text-2xl',
+    'text-xl sm:text-2xl lg:text-3xl'
   ];
 
   return (
     <div
       ref={presenterRef}
-      className={`min-h-[90vh] flex flex-col justify-between select-none transition-colors duration-300 relative ${currentTheme.bg} ${
-        isFullscreen ? 'p-4 sm:p-8 h-screen w-screen overflow-hidden' : 'rounded-3xl border shadow-xl p-4 sm:p-8 my-4'
-      }`}
+      className={`min-h-[92vh] flex flex-col justify-between select-none transition-colors duration-300 relative ${currentTheme.bg} ${
+        isFullscreen ? 'p-4 sm:p-8 h-screen w-screen overflow-hidden' : 'rounded-3xl border shadow-xl p-3 sm:p-6 my-4'
+      } theme-${themeKey}`}
     >
       {/* Top Bar / Presentation Controls */}
       <header className={`flex items-center justify-between gap-3 px-4 py-2.5 rounded-2xl backdrop-blur-md border ${currentTheme.barBg} shadow-sm z-20 shrink-0`}>
@@ -355,7 +355,7 @@ export default function SlidePresenter({
         </div>
       </header>
 
-      {/* Main Slide Presentation Area with strict overflow & spacing handling */}
+      {/* Main Slide Presentation Area with centered card, generous padding, and Malayalam font support */}
       <main className="flex-1 flex flex-col justify-center items-center py-4 px-2 sm:px-6 w-full max-w-5xl mx-auto overflow-hidden">
         {loading ? (
           <div className="text-center space-y-3 py-16">
@@ -375,11 +375,11 @@ export default function SlidePresenter({
             </button>
           </div>
         ) : currentSlide ? (
-          /* Slide Card with internal smooth scrolling for overflow-safe presentation */
-          <div className={`w-full max-h-[calc(80vh-80px)] overflow-y-auto px-4 sm:px-10 py-6 sm:py-8 rounded-3xl transition-all duration-300 animate-fadeIn ${fontSizes[fontSizeLevel]}`}>
+          /* Slide Card with internal smooth scrolling and classroom-grade padding & layout */
+          <div className={`w-full max-h-[calc(82vh-80px)] overflow-y-auto px-6 sm:px-12 lg:px-16 py-8 sm:py-12 rounded-3xl transition-all duration-300 animate-fadeIn slide-content-wrapper ${fontSizes[fontSizeLevel]}`}>
             
-            {/* Markdown rendered slide */}
-            <article className="prose prose-slate dark:prose-invert max-w-none prose-headings:font-bold prose-h1:text-2xl sm:prose-h1:text-4xl prose-h2:text-xl sm:prose-h2:text-3xl prose-p:leading-relaxed prose-li:leading-relaxed prose-table:my-4 prose-th:px-4 prose-th:py-2 prose-td:px-4 prose-td:py-2">
+            {/* Markdown rendered slide with classroom presentation typography */}
+            <article className="slide-prose">
               <ReactMarkdown remarkPlugins={[remarkGfm]}>
                 {currentSlide.rawContent}
               </ReactMarkdown>
@@ -387,14 +387,14 @@ export default function SlidePresenter({
 
             {/* Teacher Tips Drawer */}
             {showTeacherTip && (
-              <aside className="mt-6 p-4 sm:p-5 rounded-2xl bg-amber-500/10 border border-amber-500/30 text-amber-900 dark:text-amber-200 text-xs sm:text-sm animate-fadeIn flex items-start gap-3">
-                <Lightbulb className="w-5 h-5 text-amber-500 shrink-0 mt-0.5" />
+              <aside className="mt-8 p-5 sm:p-6 rounded-2xl bg-amber-500/10 border border-amber-500/30 text-amber-900 dark:text-amber-200 text-sm sm:text-base animate-fadeIn flex items-start gap-3.5">
+                <Lightbulb className="w-6 h-6 text-amber-500 shrink-0 mt-0.5" />
                 <div>
-                  <h4 className="font-bold mb-1">
+                  <h4 className="font-bold mb-1.5">
                     {lang === 'ml' ? 'അധ്യാപക നിർദ്ദേശം / ക്ലാസ്സ് പ്രവർത്തനം:' : 'Teacher Tip / Pedagogical Guidance:'}
                   </h4>
                   {currentSlide.notes && currentSlide.notes.length > 0 ? (
-                    <ul className="list-disc list-inside space-y-1">
+                    <ul className="list-disc list-inside space-y-1.5">
                       {currentSlide.notes.map((n, i) => (
                         <li key={i}>{n}</li>
                       ))}

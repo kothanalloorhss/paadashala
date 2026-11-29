@@ -25,15 +25,22 @@ export default {
       },
       fontFamily: {
         sans: [
+          '"Noto Sans Malayalam"',
           'Inter',
           'system-ui',
           '-apple-system',
           'BlinkMacSystemFont',
           '"Segoe UI"',
           'Roboto',
-          '"Noto Sans Malayalam"',
           '"Manjari"',
           '"Gayathri"',
+          'sans-serif'
+        ],
+        slide: [
+          '"Noto Sans Malayalam"',
+          'Inter',
+          '"Manjari"',
+          'system-ui',
           'sans-serif'
         ]
       }
