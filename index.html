@@ -1,55 +1,22 @@
 <!DOCTYPE html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Padashala | Digital Classroom</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-    <link rel="stylesheet" href="css/style.css">
-</head>
-<body class="bg-slate-50 min-h-screen font-sans text-slate-800 flex flex-col items-center justify-center">
-
-    <main class="w-full max-w-md bg-white p-8 rounded-2xl shadow-lg border border-slate-100">
-        <div class="text-center mb-8">
-            <h1 class="text-3xl font-bold text-indigo-700 tracking-tight">Padashala</h1>
-            <p class="text-sm text-slate-500 mt-1">Digital Classroom Portal</p>
-        </div>
-
-        <form id="selection-form" class="space-y-5">
-            <div>
-                <label for="class-select" class="block text-sm font-medium text-slate-700 mb-1">Class</label>
-                <select id="class-select" disabled class="w-full border border-slate-300 rounded-lg px-3 py-2 bg-slate-50 focus:bg-white focus:ring-2 focus:ring-indigo-500 outline-none transition-all">
-                    <option value="">Loading...</option>
-                </select>
-            </div>
-
-            <div>
-                <label for="subject-select" class="block text-sm font-medium text-slate-700 mb-1">Subject</label>
-                <select id="subject-select" disabled class="w-full border border-slate-300 rounded-lg px-3 py-2 bg-slate-50 focus:bg-white focus:ring-2 focus:ring-indigo-500 outline-none transition-all">
-                    <option value="">Select Class first</option>
-                </select>
-            </div>
-
-            <div>
-                <label for="chapter-select" class="block text-sm font-medium text-slate-700 mb-1">Chapter</label>
-                <select id="chapter-select" disabled class="w-full border border-slate-300 rounded-lg px-3 py-2 bg-slate-50 focus:bg-white focus:ring-2 focus:ring-indigo-500 outline-none transition-all">
-                    <option value="">Select Subject first</option>
-                </select>
-            </div>
-
-            <div>
-                <label for="period-select" class="block text-sm font-medium text-slate-700 mb-1">Period</label>
-                <select id="period-select" disabled class="w-full border border-slate-300 rounded-lg px-3 py-2 bg-slate-50 focus:bg-white focus:ring-2 focus:ring-indigo-500 outline-none transition-all">
-                    <option value="">Select Chapter first</option>
-                </select>
-            </div>
-
-            <button type="submit" id="start-btn" disabled class="w-full mt-4 bg-indigo-600 hover:bg-indigo-700 text-white font-semibold py-3 rounded-lg transition-colors disabled:opacity-50 disabled:cursor-not-allowed">
-                Start Class
-            </button>
-        </form>
-    </main>
-
-    <script src="js/app.js"></script>
-</body>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Padashala | Digital Classroom & Slide Presentations</title>
+    <meta name="description" content="Digital classroom notes and slide deck presentation portal for Kothanalloor HSS. Bilingual support in Malayalam and English." />
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%234f46e5' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'></polygon><polyline points='2 17 12 22 22 17'></polyline><polyline points='2 12 12 17 22 12'></polyline></svg>" />
+    
+    <!-- Google Fonts: Inter & Malayalam Typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Manjari:wght@400;700&family=Noto+Sans+Malayalam:wght@400;600;700&display=swap" rel="stylesheet">
+    
+    <!-- KaTeX CSS for LaTeX Math Formulas -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css" integrity="sha512-43gMW6oiHWnYCVywTSX9xKgIcD28M30fyj5001Ro0D8Utrw3v88M/6k37Xw4g4L2F0L6LhEwD2Y1b3k3c==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+  </head>
+  <body class="bg-slate-50 dark:bg-slate-950 text-slate-800 dark:text-slate-100 min-h-screen">
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
 </html>

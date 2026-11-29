@@ -1,0 +1,454 @@
+{
+  "school": {
+    "name": "Kothanalloor HSS",
+    "name_ml": "കോതനല്ലൂർ എച്ച്.എസ്.എസ്.",
+    "portal_title": "Padashala Digital Classroom",
+    "portal_title_ml": "പാഠശാല ഡിജിറ്റൽ ക്ലാസ്സ്റൂം",
+    "tagline": "Interactive Classroom Notes & Slide Deck Presentation System",
+    "tagline_ml": "ഇന്ററാക്ടീവ് ക്ലാസ്സ്റൂം നോട്ട്സും സ്ലൈഡ് പ്രസന്റേഷനും"
+  },
+  "classes": [
+    {
+      "id": "class_10",
+      "number": 10,
+      "title": "Class 10",
+      "title_ml": "ക്ലാസ്സ് 10 (SSLC)",
+      "badge": "SSLC",
+      "color": "from-blue-600 to-indigo-700",
+      "description": "Standard 10 curriculum notes, key concepts, formulas & presentation slides",
+      "description_ml": "പത്താം ക്ലാസ്സ് പാഠഭാഗങ്ങൾ, പ്രധാന ആശയങ്ങൾ, ഫോർമുലകൾ, സ്ലൈഡുകൾ"
+    },
+    {
+      "id": "class_09",
+      "number": 9,
+      "title": "Class 9",
+      "title_ml": "ക്ലാസ്സ് 9",
+      "badge": "High School",
+      "color": "from-emerald-600 to-teal-700",
+      "description": "Class 9 subjects and comprehensive presentation notes",
+      "description_ml": "ഒൻപതാം ക്ലാസ്സ് വിഷയങ്ങളും വിശദമായ പഠന സ്ലൈഡുകളും"
+    },
+    {
+      "id": "class_08",
+      "number": 8,
+      "title": "Class 8",
+      "title_ml": "ക്ലാസ്സ് 8",
+      "badge": "Upper Primary / HS",
+      "color": "from-amber-500 to-orange-600",
+      "description": "Foundational high school concepts with interactive visual slides",
+      "description_ml": "എട്ടാം ക്ലാസ്സ് അടിസ്ഥാന ആശയങ്ങളും ചിത്രങ്ങളോടു കൂടിയ സ്ലൈഡുകളും"
+    },
+    {
+      "id": "class_07",
+      "number": 7,
+      "title": "Class 7",
+      "title_ml": "ക്ലാസ്സ് 7",
+      "badge": "Upper Primary",
+      "color": "from-purple-600 to-violet-700",
+      "description": "Class 7 upper primary subjects and bilingual classroom slides",
+      "description_ml": "ഏഴാം ക്ലാസ്സ് യു.പി വിഭാഗം വിഷയങ്ങളും ദ്വിഭാഷാ സ്ലൈഡുകളും"
+    },
+    {
+      "id": "class_06",
+      "number": 6,
+      "title": "Class 6",
+      "title_ml": "ക്ലാസ്സ് 6",
+      "badge": "Upper Primary",
+      "color": "from-rose-500 to-pink-600",
+      "description": "Class 6 lessons, activities, notes and quick review slides",
+      "description_ml": "ആറാം ക്ലാസ്സ് പാഠങ്ങൾ, പ്രവർത്തനങ്ങൾ, സംക്ഷിപ്ത നോട്ടുകൾ"
+    },
+    {
+      "id": "class_05",
+      "number": 5,
+      "title": "Class 5",
+      "title_ml": "ക്ലാസ്സ് 5",
+      "badge": "Primary",
+      "color": "from-cyan-500 to-blue-600",
+      "description": "Class 5 primary science, mathematics and language slide decks",
+      "description_ml": "അഞ്ചാം ക്ലാസ്സ് അടിസ്ഥാന പാഠങ്ങളും ലളിതമായ സ്ലൈഡുകളും"
+    }
+  ],
+  "subjects": {
+    "class_10": [
+      {
+        "id": "physics",
+        "name": "Physics",
+        "name_ml": "ഭൗതികശാസ്ത്രം",
+        "icon": "Zap",
+        "color": "from-amber-500 to-orange-600",
+        "accent": "amber",
+        "chapters_count": 2
+      },
+      {
+        "id": "chemistry",
+        "name": "Chemistry",
+        "name_ml": "രസതന്ത്രം",
+        "icon": "FlaskConical",
+        "color": "from-cyan-500 to-teal-600",
+        "accent": "cyan",
+        "chapters_count": 2
+      },
+      {
+        "id": "biology",
+        "name": "Biology",
+        "name_ml": "ജീവശാസ്ത്രം",
+        "icon": "Dna",
+        "color": "from-emerald-500 to-green-600",
+        "accent": "emerald",
+        "chapters_count": 2
+      },
+      {
+        "id": "maths",
+        "name": "Mathematics",
+        "name_ml": "ഗണിതം",
+        "icon": "Calculator",
+        "color": "from-blue-600 to-indigo-700",
+        "accent": "blue",
+        "chapters_count": 2
+      },
+      {
+        "id": "social_science",
+        "name": "Social Science",
+        "name_ml": "സാമൂഹ്യശാസ്ത്രം",
+        "icon": "Globe",
+        "color": "from-rose-500 to-red-600",
+        "accent": "rose",
+        "chapters_count": 1
+      }
+    ],
+    "class_09": [
+      {
+        "id": "physics",
+        "name": "Physics",
+        "name_ml": "ഭൗതികശാസ്ത്രം",
+        "icon": "Zap",
+        "color": "from-amber-500 to-orange-600",
+        "accent": "amber",
+        "chapters_count": 2
+      }
+    ],
+    "class_08": [
+      {
+        "id": "basic_science",
+        "name": "Basic Science",
+        "name_ml": "അടിസ്ഥാന ശാസ്ത്രം",
+        "icon": "Microscope",
+        "color": "from-emerald-500 to-teal-600",
+        "accent": "emerald",
+        "chapters_count": 2
+      }
+    ],
+    "class_07": [
+      {
+        "id": "basic_science",
+        "name": "Basic Science",
+        "name_ml": "അടിസ്ഥാന ശാസ്ത്രം",
+        "icon": "Leaf",
+        "color": "from-green-500 to-emerald-600",
+        "accent": "green",
+        "chapters_count": 1
+      }
+    ],
+    "class_06": [
+      {
+        "id": "basic_science",
+        "name": "Basic Science",
+        "name_ml": "അടിസ്ഥാന ശാസ്ത്രം",
+        "icon": "Sparkles",
+        "color": "from-cyan-500 to-blue-600",
+        "accent": "cyan",
+        "chapters_count": 1
+      }
+    ],
+    "class_05": [
+      {
+        "id": "basic_science",
+        "name": "Basic Science",
+        "name_ml": "അടിസ്ഥാന ശാസ്ത്രം",
+        "icon": "Sprout",
+        "color": "from-lime-500 to-green-600",
+        "accent": "lime",
+        "chapters_count": 1
+      }
+    ]
+  },
+  "chapters": {
+    "class_10_physics": [
+      {
+        "id": "ch01_effects_of_electric_current",
+        "number": 1,
+        "title": "Effects of Electric Current",
+        "title_ml": "വൈദ്യുതപ്രവാഹത്തിന്റെ ഫലങ്ങൾ",
+        "description": "Heating effect, Joule's law, safety fuse, electric power, lighting effect and discharge lamps.",
+        "description_ml": "താപഫലം, ജൂൾ നിയമം, സേഫ്റ്റി ഫ്യൂസ്, വൈദ്യുത പവർ, പ്രകാശഫലം, ഡിസ്ചാർജ് ലാമ്പുകൾ.",
+        "topics": ["Heating Effect", "Joule's Law", "Safety Fuse", "Electric Power", "Discharge Lamps"],
+        "topics_ml": ["താപഫലം", "ജൂൾ നിയമം", "സേഫ്റ്റി ഫ്യൂസ്", "ഇലക്ട്രിക് പവർ", "ഡിസ്ചാർജ് ലാമ്പുകൾ"],
+        "slides_count": 8,
+        "duration": "45 mins",
+        "files": {
+          "en": "content/notes/class_10/physics/ch01_electric_current_en.md",
+          "ml": "content/notes/class_10/physics/ch01_electric_current_ml.md"
+        }
+      },
+      {
+        "id": "ch02_magnetic_effects_of_electric_current",
+        "number": 2,
+        "title": "Magnetic Effect of Electric Current",
+        "title_ml": "വൈദ്യുതപ്രവാഹത്തിന്റെ കാന്തികഫലം",
+        "description": "Magnetic field around a conductor, Right Hand Thumb Rule, Solenoid, Electric Motor & Fleming's Left Hand Rule.",
+        "description_ml": "ചാലകത്തിന് ചുറ്റുമുള്ള കാന്തികമണ്ഡലം, വലതുകൈ പെരുവിരൽ നിയമം, സോളിനോയ്ഡ്, മോട്ടോർ തത്വം, ഫ്ലെമിങ്ങിന്റെ ഇടതുകൈ നിയമം.",
+        "topics": ["Magnetic Field", "Right Hand Rule", "Solenoid", "Motor Principle", "Fleming's Left Hand Rule"],
+        "topics_ml": ["കാന്തികമണ്ഡലം", "വലതുകൈ നിയമം", "സോളിനോയ്ഡ്", "മോട്ടോർ തത്വം", "ഫ്ലെമിങ്ങിന്റെ ഇടതുകൈ നിയമം"],
+        "slides_count": 7,
+        "duration": "40 mins",
+        "files": {
+          "en": "content/notes/class_10/physics/ch02_magnetic_effect_en.md",
+          "ml": "content/notes/class_10/physics/ch02_magnetic_effect_ml.md"
+        }
+      }
+    ],
+    "class_10_chemistry": [
+      {
+        "id": "ch01_periodic_table_and_bonding",
+        "number": 1,
+        "title": "Periodic Table and Electronic Configuration",
+        "title_ml": "പീരിയോഡിക് ടേബിളും ഇലക്ട്രോൺ വിന്യാസവും",
+        "description": "Bohr model, subshells (s, p, d, f), electronic configuration, blocks of periodic table and oxidation states.",
+        "description_ml": "ബോർ മാതൃക, സബ്ഷെല്ലുകൾ (s, p, d, f), ഇലക്ട്രോൺ വിന്യാസം, ബ്ലോക്കുകൾ, ഓക്സീകരണാവസ്ഥകൾ.",
+        "topics": ["Subshell Configuration", "s, p, d, f Blocks", "Transition Elements", "Oxidation State"],
+        "topics_ml": ["സബ്ഷെൽ വിന്യാസം", "s, p, d, f ബ്ലോക്കുകൾ", "സംക്രമണ മൂലകങ്ങൾ", "ഓക്സീകരണാവസ്ഥ"],
+        "slides_count": 7,
+        "duration": "40 mins",
+        "files": {
+          "en": "content/notes/class_10/chemistry/ch01_periodic_table_en.md",
+          "ml": "content/notes/class_10/chemistry/ch01_periodic_table_ml.md"
+        }
+      },
+      {
+        "id": "ch02_gas_laws_and_mole_concept",
+        "number": 2,
+        "title": "Gas Laws and Mole Concept",
+        "title_ml": "വാതകനിയമങ്ങളും മോൾ സങ്കല്പനവും",
+        "description": "Boyle's law, Charles's law, Avogadro's law, Gram Atomic Mass (GAM), Mole and Molar Volume at STP.",
+        "description_ml": "ബോയിൽ നിയമം, ചാൾസ് നിയമം, അവോഗാഡ്രോ നിയമം, ഗ്രാം ആറ്റോമിക് മാസ്സ് (GAM), മോൾ, STP യിലെ വ്യാപ്തം.",
+        "topics": ["Boyle's Law", "Charles's Law", "Avogadro Law", "Mole Concept", "Molar Volume"],
+        "topics_ml": ["ബോയിൽ നിയമം", "ചാൾസ് നിയമം", "അവോഗാഡ്രോ നിയമം", "മോൾ സങ്കല്പം", "മോളാർ വ്യാപ്തം"],
+        "slides_count": 6,
+        "duration": "35 mins",
+        "files": {
+          "en": "content/notes/class_10/chemistry/ch02_gas_laws_en.md",
+          "ml": "content/notes/class_10/chemistry/ch02_gas_laws_ml.md"
+        }
+      }
+    ],
+    "class_10_biology": [
+      {
+        "id": "ch01_sensations_and_responses",
+        "number": 1,
+        "title": "Sensations and Responses",
+        "title_ml": "അറിയാനും പ്രതികരിക്കാനും",
+        "description": "Neuron structure, nerve impulse generation, synapse, nervous system, brain parts and reflex action.",
+        "description_ml": "ന്യൂറോണിന്റെ ഘടന, ആവേഗങ്ങളുടെ രൂപീകരണവും പ്രസരണവും, സിനാപ്സ്, നാഡീവ്യവസ്ഥ, മസ്തിഷ്കഭാഗങ്ങൾ, റിഫ്ലക്സ് പ്രവർത്തനം.",
+        "topics": ["Neuron & Axon", "Synapse & Neurotransmitters", "Brain & Meninges", "Reflex Action"],
+        "topics_ml": ["ന്യൂറോൺ & ആക്സോൺ", "സിനാപ്സ് & ന്യൂറോട്രാൻസ്മിറ്ററുകൾ", "മസ്തിഷ്കം", "റിഫ്ലക്സ് പ്രവർത്തനം"],
+        "slides_count": 7,
+        "duration": "40 mins",
+        "files": {
+          "en": "content/notes/class_10/biology/ch01_sensations_en.md",
+          "ml": "content/notes/class_10/biology/ch01_sensations_ml.md"
+        }
+      },
+      {
+        "id": "ch02_windows_of_knowledge",
+        "number": 2,
+        "title": "Windows of Knowledge",
+        "title_ml": "അറിവിന്റെ വാതായനങ്ങൾ",
+        "description": "Eye structure, photoreceptors (rods & cones), vision defects and corrections, ear anatomy and body balance.",
+        "description_ml": "കണ്ണിന്റെ ഘടന, പ്രകാശഗ്രാഹികൾ (റോഡ്, കോൺ കോശങ്ങൾ), കാഴ്ചവൈകല്യങ്ങൾ, ചെവിയുടെ ഘടന, ശരീരതുലനാവസ്ഥ.",
+        "topics": ["Eye Anatomy", "Rods & Cones", "Myopia & Hypermetropia", "Ear & Equilibrium"],
+        "topics_ml": ["കണ്ണിന്റെ ഘടന", "റോഡ് & കോൺ കോശങ്ങൾ", "ഹ്രസ്വദൃഷ്ടി & ദീർഘദൃഷ്ടി", "ചെവിയും തുലനാവസ്ഥയും"],
+        "slides_count": 6,
+        "duration": "35 mins",
+        "files": {
+          "en": "content/notes/class_10/biology/ch02_windows_en.md",
+          "ml": "content/notes/class_10/biology/ch02_windows_ml.md"
+        }
+      }
+    ],
+    "class_10_maths": [
+      {
+        "id": "ch01_arithmetic_sequences",
+        "number": 1,
+        "title": "Arithmetic Sequences",
+        "title_ml": "സമാന്തരശ്രേണികൾ",
+        "description": "Common difference, algebraic form, nth term formula, sum of terms and real-world problem applications.",
+        "description_ml": "പൊതുവ്യത്യാസം, ബീജഗണിതരൂപം, n-ാം പദം കണക്കാക്കൽ, തുക കണ്ടെത്തൽ, നിത്യജീവിത പ്രയോഗങ്ങൾ.",
+        "topics": ["Common Difference", "Algebraic Form: an + b", "Sum: Sn = n/2(x1 + xn)", "Practical Problems"],
+        "topics_ml": ["പൊതുവ്യത്യാസം (d)", "ബീജഗണിതരൂപം: an + b", "തുക കാണൽ", "പ്രശ്നപരിഹാരങ്ങൾ"],
+        "slides_count": 6,
+        "duration": "40 mins",
+        "files": {
+          "en": "content/notes/class_10/maths/ch01_arithmetic_en.md",
+          "ml": "content/notes/class_10/maths/ch01_arithmetic_ml.md"
+        }
+      },
+      {
+        "id": "ch02_circles_and_tangents",
+        "number": 2,
+        "title": "Circles & Tangents",
+        "title_ml": "വൃത്തങ്ങൾ",
+        "description": "Angle in a semicircle, cyclic quadrilaterals, tangents and secants theorems.",
+        "description_ml": "അർദ്ധവൃത്തത്തിലെ കോൺ, ചക്രീയ ചതുർഭുജങ്ങൾ, തൊടുവരകൾ, അനുബന്ധ പ്രമേയങ്ങൾ.",
+        "topics": ["Semicircle Angle = 90°", "Cyclic Quadrilaterals", "Tangents Properties"],
+        "topics_ml": ["അർദ്ധവൃത്തത്തിലെ കോൺ", "ചക്രീയ ചതുർഭുജം", "തൊടുവരകൾ"],
+        "slides_count": 5,
+        "duration": "35 mins",
+        "files": {
+          "en": "content/notes/class_10/maths/ch02_circles_en.md",
+          "ml": "content/notes/class_10/maths/ch02_circles_ml.md"
+        }
+      }
+    ],
+    "class_10_social_science": [
+      {
+        "id": "ch01_revolutions_that_influenced_the_world",
+        "number": 1,
+        "title": "Revolutions that Influenced the World",
+        "title_ml": "ലോകത്തെ സ്വാധീനിച്ച വിപ്ലവങ്ങൾ",
+        "description": "American War of Independence, French Revolution, Russian Revolution and Chinese Revolution.",
+        "description_ml": "അമേരിക്കൻ സ്വാതന്ത്ര്യസമരം, ഫ്രഞ്ച് വിപ്ലവം, റഷ്യൻ വിപ്ലവം, ചൈനീസ് വിപ്ലവം.",
+        "topics": ["American Independence", "French Revolution 1789", "Liberty, Equality, Fraternity", "Russian Revolution"],
+        "topics_ml": ["അമേരിക്കൻ സ്വാതന്ത്ര്യം", "ഫ്രഞ്ച് വിപ്ലവം 1789", "സ്വാതന്ത്ര്യം, സമത്വം, സാഹോദര്യം", "റഷ്യൻ വിപ്ലവം"],
+        "slides_count": 6,
+        "duration": "40 mins",
+        "files": {
+          "en": "content/notes/class_10/social_science/ch01_revolutions_en.md",
+          "ml": "content/notes/class_10/social_science/ch01_revolutions_ml.md"
+        }
+      }
+    ],
+    "class_09_physics": [
+      {
+        "id": "ch01_forces_in_fluids",
+        "number": 1,
+        "title": "Forces in Fluids",
+        "title_ml": "ദ്രാവകങ്ങളിലെ ബലങ്ങൾ",
+        "description": "Buoyancy, Archimedes' Principle, Pascal's Law, Surface Tension and Capillarity.",
+        "description_ml": "പ്ലവക്ഷമബലം, ആർക്കിമിഡീസ് തത്വം, പാസ്കൽ നിയമം, പ്രതലബലം, കേശികത്വം.",
+        "topics": ["Buoyancy", "Archimedes' Principle", "Pascal's Law", "Surface Tension"],
+        "topics_ml": ["പ്ലവക്ഷമബലം", "ആർക്കിമിഡീസ് തത്വം", "പാസ്കൽ നിയമം", "പ്രതലബലം"],
+        "slides_count": 6,
+        "duration": "35 mins",
+        "files": {
+          "en": "content/notes/class_09/physics/ch01_fluids_en.md",
+          "ml": "content/notes/class_09/physics/ch01_fluids_ml.md"
+        }
+      },
+      {
+        "id": "ch02_motion_laws",
+        "number": 2,
+        "title": "Motion and Laws of Motion",
+        "title_ml": "ചലനവും ചലനനിയമങ്ങളും",
+        "description": "Newton's First, Second and Third laws of motion, inertia, momentum and action-reaction pairs.",
+        "description_ml": "ന്യൂട്ടന്റെ ഒന്നാം, രണ്ടാം, മൂന്നാം ചലനനിയമങ്ങൾ, ജഡത്വം, ആക്കം, പ്രവർത്തനം-പ്രതിപ്രവർത്തനം.",
+        "topics": ["Inertia", "Newton's 1st Law", "F = ma", "Action & Reaction"],
+        "topics_ml": ["ജഡത്വം", "ന്യൂട്ടന്റെ ഒന്നാം നിയമം", "F = ma", "പ്രവർത്തനവും പ്രതിപ്രവർത്തനവും"],
+        "slides_count": 6,
+        "duration": "40 mins",
+        "files": {
+          "en": "content/notes/class_09/physics/ch02_motion_en.md",
+          "ml": "content/notes/class_09/physics/ch02_motion_ml.md"
+        }
+      }
+    ],
+    "class_08_basic_science": [
+      {
+        "id": "ch01_properties_of_matter",
+        "number": 1,
+        "title": "Properties of Matter",
+        "title_ml": "പദാർഥ സ്വഭാവം",
+        "description": "States of matter, changes of state, pure substances and mixtures, separation techniques.",
+        "description_ml": "പദാർത്ഥത്തിന്റെ അവസ്ഥകൾ, അവസ്ഥാ മാറ്റങ്ങൾ, ശുദ്ധപദാർത്ഥങ്ങളും മിശ്രിതങ്ങളും, വേർതിരിക്കൽ രീതികൾ.",
+        "topics": ["States of Matter", "Latent Heat", "Sublimation", "Distillation"],
+        "topics_ml": ["പദാർത്ഥ അവസ്ഥകൾ", "ലീനതാപം", "ഉത്പതനം", "സ്വേദനം"],
+        "slides_count": 5,
+        "duration": "30 mins",
+        "files": {
+          "en": "content/notes/class_08/basic_science/ch01_matter_en.md",
+          "ml": "content/notes/class_08/basic_science/ch01_matter_ml.md"
+        }
+      },
+      {
+        "id": "ch02_life_mysteries_in_cells",
+        "number": 2,
+        "title": "Life Mysteries in Little Cells",
+        "title_ml": "കോശവിസ്മയങ്ങൾ",
+        "description": "Cell organelles: Nucleus, Mitochondria, Endoplasmic Reticulum, Plant vs Animal Cell.",
+        "description_ml": "കോശാംഗങ്ങൾ: കോശകേന്ദ്രം, മൈറ്റോകോൺഡ്രിയ, അന്തർദ്രവ്യജാലിക, സസ്യകോശവും ജന്തുകോശവും.",
+        "topics": ["Cell Organelles", "Mitochondria - Powerhouse", "Plant Cell vs Animal Cell"],
+        "topics_ml": ["കോശാംഗങ്ങൾ", "മൈറ്റോകോൺഡ്രിയ", "സസ്യ-ജന്തു കോശ താരതമ്യം"],
+        "slides_count": 5,
+        "duration": "30 mins",
+        "files": {
+          "en": "content/notes/class_08/basic_science/ch02_cells_en.md",
+          "ml": "content/notes/class_08/basic_science/ch02_cells_ml.md"
+        }
+      }
+    ],
+    "class_07_basic_science": [
+      {
+        "id": "ch01_food_for_life",
+        "number": 1,
+        "title": "Food for Life",
+        "title_ml": "ജീവൻ നിലനിർത്താൻ ആഹാരം",
+        "description": "Nutrients, balanced diet, deficiency diseases, digestive system and healthy eating habits.",
+        "description_ml": "പോഷകഘടകങ്ങൾ, സമീകൃതാഹാരം, അപര്യാപ്തതാ രോഗങ്ങൾ, ദഹനവ്യവസ്ഥ, ആരോഗ്യശീലങ്ങൾ.",
+        "topics": ["Nutrients: Carbs, Protein, Fats", "Vitamins & Minerals", "Balanced Diet"],
+        "topics_ml": ["പോഷകങ്ങൾ", "ജീവകങ്ങളും ധാതുക്കളും", "സമീകൃതാഹാരം"],
+        "slides_count": 5,
+        "duration": "30 mins",
+        "files": {
+          "en": "content/notes/class_07/basic_science/ch01_food_en.md",
+          "ml": "content/notes/class_07/basic_science/ch01_food_ml.md"
+        }
+      }
+    ],
+    "class_06_basic_science": [
+      {
+        "id": "ch01_sky_and_stars",
+        "number": 1,
+        "title": "Moon and Stars",
+        "title_ml": "ആകാശക്കാഴ്ചകൾ",
+        "description": "Solar system, planets, phases of the moon, constellations and artificial satellites.",
+        "description_ml": "സൗരയൂഥം, ഗ്രഹങ്ങൾ, ചന്ദ്രന്റെ വൃദ്ധിക്ഷയങ്ങൾ, നക്ഷത്രഗണങ്ങൾ, കൃത്രിമോപഗ്രഹങ്ങൾ.",
+        "topics": ["Solar System", "Phases of Moon", "Constellations", "Satellites"],
+        "topics_ml": ["സൗരയൂഥം", "ചന്ദ്രക്കലകൾ", "നക്ഷത്രക്കൂട്ടങ്ങൾ", "ഉപഗ്രഹങ്ങൾ"],
+        "slides_count": 5,
+        "duration": "25 mins",
+        "files": {
+          "en": "content/notes/class_06/basic_science/ch01_sky_en.md",
+          "ml": "content/notes/class_06/basic_science/ch01_sky_ml.md"
+        }
+      }
+    ],
+    "class_05_basic_science": [
+      {
+        "id": "ch01_world_of_plants",
+        "number": 1,
+        "title": "World of Plants",
+        "title_ml": "സസ്യലോകത്തെ അടുത്തറിയാം",
+        "description": "Parts of a plant, photosynthesis, seed germination, dispersal of seeds and plant care.",
+        "description_ml": "സസ്യഭാഗങ്ങൾ, പ്രകാശസംശ്ലേഷണം, വിത്തു മുളയ്ക്കൽ, വിത്ത് വിതരണം, സസ്യസംരക്ഷണം.",
+        "topics": ["Plant Parts", "Photosynthesis", "Germination", "Seed Dispersal"],
+        "topics_ml": ["സസ്യഭാഗങ്ങൾ", "പ്രകാശസംശ്ലേഷണം", "വിത്തു മുളയ്ക്കൽ", "വിത്തു വിതരണം"],
+        "slides_count": 5,
+        "duration": "25 mins",
+        "files": {
+          "en": "content/notes/class_05/basic_science/ch01_plants_en.md",
+          "ml": "content/notes/class_05/basic_science/ch01_plants_ml.md"
+        }
+      }
+    ]
+  }
+}

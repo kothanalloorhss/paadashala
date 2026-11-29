@@ -1,0 +1,19 @@
+# Dependencies
+node_modules/
+.pnp
+.pnp.js
+
+# Production build output (built on GitHub Actions)
+dist/
+dist-ssr/
+
+# Environment and logs
+*.local
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.DS_Store
+
+# Editor
+.vscode/
+.idea/
