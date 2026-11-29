@@ -406,7 +406,7 @@
         "name_ml": "ഇംഗ്ലീഷ്",
         "icon": "BookOpen",
         "color": "from-violet-600 to-purple-700",
-        "chapters_count": 1
+        "chapters_count": 2
       },
       {
         "id": "malayalam_i",
@@ -1020,6 +1020,20 @@
         "files": {
           "ml": "content/notes/class_06/english/unit-1-crow-boy.md",
           "en": "content/notes/class_06/english/unit-1-crow-boy.md"
+        }
+      },
+      {
+        "id": "unit-2-the-boy-who-harnessed-the-wind",
+        "number": 2,
+        "title": "The Boy Who Harnessed the Wind",
+        "title_ml": "The Boy Who Harnessed the Wind",
+        "description": "Authors: William Kamkwamba and Bryan Mealer[cite: 180]",
+        "description_ml": "Authors: William Kamkwamba and Bryan Mealer[cite: 180]",
+        "slides_count": 5,
+        "duration": "30 mins",
+        "files": {
+          "en": "content/notes/class_06/english/unit-2-the-boy-who-harnessed-the-wind.md",
+          "ml": "content/notes/class_06/english/unit-2-the-boy-who-harnessed-the-wind.md"
         }
       }
     ],
