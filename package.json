@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "vite build",
+    "build": "cp -rn notes/* public/content/notes/ 2>/dev/null || true && vite build",
     "preview": "vite preview"
   },
   "dependencies": {

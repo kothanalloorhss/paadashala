@@ -72,140 +72,74 @@
   ],
   "subjects": {
     "class_10": [
-      {
-        "id": "physics",
-        "name": "Physics",
-        "name_ml": "ഭൗതികശാസ്ത്രം",
-        "type": "science",
-        "icon": "Zap",
-        "color": "from-amber-500 to-orange-600",
-        "accent": "amber",
-        "chapters_count": 2
-      },
-      {
-        "id": "chemistry",
-        "name": "Chemistry",
-        "name_ml": "രസതന്ത്രം",
-        "type": "science",
-        "icon": "FlaskConical",
-        "color": "from-cyan-500 to-teal-600",
-        "accent": "cyan",
-        "chapters_count": 2
-      },
-      {
-        "id": "biology",
-        "name": "Biology",
-        "name_ml": "ജീവശാസ്ത്രം",
-        "type": "science",
-        "icon": "Dna",
-        "color": "from-emerald-500 to-green-600",
-        "accent": "emerald",
-        "chapters_count": 2
-      },
-      {
-        "id": "maths",
-        "name": "Mathematics",
-        "name_ml": "ഗണിതം",
-        "type": "mathematics",
-        "icon": "Calculator",
-        "color": "from-blue-600 to-indigo-700",
-        "accent": "blue",
-        "chapters_count": 2
-      },
-      {
-        "id": "malayalam",
-        "name": "Malayalam",
-        "name_ml": "മലയാളം",
-        "type": "language",
-        "icon": "BookOpen",
-        "color": "from-rose-500 to-pink-600",
-        "accent": "rose",
-        "chapters_count": 1
-      },
-      {
-        "id": "english",
-        "name": "English",
-        "name_ml": "ഇംഗ്ലീഷ്",
-        "type": "language",
-        "icon": "BookOpen",
-        "color": "from-violet-600 to-purple-700",
-        "accent": "violet",
-        "chapters_count": 1
-      },
-      {
-        "id": "social_science",
-        "name": "Social Science",
-        "name_ml": "സാമൂഹ്യശാസ്ത്രം",
-        "type": "humanities",
-        "icon": "Globe",
-        "color": "from-orange-500 to-red-600",
-        "accent": "orange",
-        "chapters_count": 1
-      }
+      { "id": "physics", "name": "Physics", "name_ml": "ഭൗതികശാസ്ത്രം", "icon": "Zap", "color": "from-amber-500 to-orange-600", "chapters_count": 2 },
+      { "id": "chemistry", "name": "Chemistry", "name_ml": "രസതന്ത്രം", "icon": "FlaskConical", "color": "from-cyan-500 to-teal-600", "chapters_count": 2 },
+      { "id": "biology", "name": "Biology", "name_ml": "ജീവശാസ്ത്രം", "icon": "Dna", "color": "from-emerald-500 to-green-600", "chapters_count": 2 },
+      { "id": "maths", "name": "Mathematics", "name_ml": "ഗണിതം", "icon": "Calculator", "color": "from-blue-600 to-indigo-700", "chapters_count": 2 },
+      { "id": "malayalam_i", "name": "Malayalam I", "name_ml": "മലയാളം I (കേരളപാഠാവലി)", "icon": "BookOpen", "color": "from-rose-500 to-pink-600", "chapters_count": 1 },
+      { "id": "malayalam_ii", "name": "Malayalam II", "name_ml": "മലയാളം II (അടിസ്ഥാനപാഠാവലി)", "icon": "BookOpen", "color": "from-pink-500 to-rose-600", "chapters_count": 0 },
+      { "id": "english", "name": "English", "name_ml": "ഇംഗ്ലീഷ്", "icon": "BookOpen", "color": "from-violet-600 to-purple-700", "chapters_count": 1 },
+      { "id": "social_science_1", "name": "Social Science I", "name_ml": "സാമൂഹ്യശാസ്ത്രം I (ചരിത്രം)", "icon": "Globe", "color": "from-orange-500 to-red-600", "chapters_count": 1 },
+      { "id": "social_science_2", "name": "Social Science II", "name_ml": "സാമൂഹ്യശാസ്ത്രം II (ഭൂമിശാസ്ത്രം)", "icon": "Compass", "color": "from-amber-600 to-yellow-600", "chapters_count": 0 },
+      { "id": "hindi", "name": "Hindi", "name_ml": "ഹിന്ദി", "icon": "Languages", "color": "from-red-500 to-rose-600", "chapters_count": 0 },
+      { "id": "it", "name": "Information Technology", "name_ml": "വിവരവിനിമയ സാങ്കേതികവിദ്യ (IT)", "icon": "Laptop", "color": "from-sky-500 to-blue-600", "chapters_count": 0 }
     ],
     "class_09": [
-      {
-        "id": "physics",
-        "name": "Physics",
-        "name_ml": "ഭൗതികശാസ്ത്രം",
-        "type": "science",
-        "icon": "Zap",
-        "color": "from-amber-500 to-orange-600",
-        "accent": "amber",
-        "chapters_count": 2
-      }
+      { "id": "physics", "name": "Physics", "name_ml": "ഭൗതികശാസ്ത്രം", "icon": "Zap", "color": "from-amber-500 to-orange-600", "chapters_count": 2 },
+      { "id": "chemistry", "name": "Chemistry", "name_ml": "രസതന്ത്രം", "icon": "FlaskConical", "color": "from-cyan-500 to-teal-600", "chapters_count": 0 },
+      { "id": "biology", "name": "Biology", "name_ml": "ജീവശാസ്ത്രം", "icon": "Dna", "color": "from-emerald-500 to-green-600", "chapters_count": 0 },
+      { "id": "maths", "name": "Mathematics", "name_ml": "ഗണിതം", "icon": "Calculator", "color": "from-blue-600 to-indigo-700", "chapters_count": 0 },
+      { "id": "english", "name": "English", "name_ml": "ഇംഗ്ലീഷ്", "icon": "BookOpen", "color": "from-violet-600 to-purple-700", "chapters_count": 0 },
+      { "id": "malayalam_i", "name": "Malayalam I", "name_ml": "മലയാളം I", "icon": "BookOpen", "color": "from-rose-500 to-pink-600", "chapters_count": 0 },
+      { "id": "malayalam_ii", "name": "Malayalam II", "name_ml": "മലയാളം II", "icon": "BookOpen", "color": "from-pink-500 to-rose-600", "chapters_count": 0 },
+      { "id": "social_science_1", "name": "Social Science I", "name_ml": "സാമൂഹ്യശാസ്ത്രം I", "icon": "Globe", "color": "from-orange-500 to-red-600", "chapters_count": 0 },
+      { "id": "social_science_2", "name": "Social Science II", "name_ml": "സാമൂഹ്യശാസ്ത്രം II", "icon": "Compass", "color": "from-amber-600 to-yellow-600", "chapters_count": 0 },
+      { "id": "hindi", "name": "Hindi", "name_ml": "ഹിന്ദി", "icon": "Languages", "color": "from-red-500 to-rose-600", "chapters_count": 0 },
+      { "id": "it", "name": "Information Technology", "name_ml": "IT", "icon": "Laptop", "color": "from-sky-500 to-blue-600", "chapters_count": 0 }
     ],
     "class_08": [
-      {
-        "id": "basic_science",
-        "name": "Basic Science",
-        "name_ml": "അടിസ്ഥാന ശാസ്ത്രം",
-        "type": "science",
-        "icon": "Microscope",
-        "color": "from-emerald-500 to-teal-600",
-        "accent": "emerald",
-        "chapters_count": 2
-      }
+      { "id": "basic_science", "name": "Basic Science", "name_ml": "അടിസ്ഥാന ശാസ്ത്രം", "icon": "Microscope", "color": "from-emerald-500 to-teal-600", "chapters_count": 2 },
+      { "id": "maths", "name": "Mathematics", "name_ml": "ഗണിതം", "icon": "Calculator", "color": "from-blue-600 to-indigo-700", "chapters_count": 0 },
+      { "id": "english", "name": "English", "name_ml": "ഇംഗ്ലീഷ്", "icon": "BookOpen", "color": "from-violet-600 to-purple-700", "chapters_count": 0 },
+      { "id": "malayalam_i", "name": "Malayalam I", "name_ml": "മലയാളം I", "icon": "BookOpen", "color": "from-rose-500 to-pink-600", "chapters_count": 0 },
+      { "id": "malayalam_ii", "name": "Malayalam II", "name_ml": "മലയാളം II", "icon": "BookOpen", "color": "from-pink-500 to-rose-600", "chapters_count": 0 },
+      { "id": "social_science", "name": "Social Science", "name_ml": "സാമൂഹ്യശാസ്ത്രം", "icon": "Globe", "color": "from-orange-500 to-red-600", "chapters_count": 0 },
+      { "id": "hindi", "name": "Hindi", "name_ml": "ഹിന്ദി", "icon": "Languages", "color": "from-red-500 to-rose-600", "chapters_count": 0 },
+      { "id": "it", "name": "Information Technology", "name_ml": "IT", "icon": "Laptop", "color": "from-sky-500 to-blue-600", "chapters_count": 0 }
     ],
     "class_07": [
-      {
-        "id": "basic_science",
-        "name": "Basic Science",
-        "name_ml": "അടിസ്ഥാന ശാസ്ത്രം",
-        "type": "science",
-        "icon": "Leaf",
-        "color": "from-green-500 to-emerald-600",
-        "accent": "green",
-        "chapters_count": 1
-      }
+      { "id": "basic_science", "name": "Basic Science", "name_ml": "അടിസ്ഥാന ശാസ്ത്രം", "icon": "Leaf", "color": "from-green-500 to-emerald-600", "chapters_count": 1 },
+      { "id": "maths", "name": "Mathematics", "name_ml": "ഗണിതം", "icon": "Calculator", "color": "from-blue-600 to-indigo-700", "chapters_count": 0 },
+      { "id": "english", "name": "English", "name_ml": "ഇംഗ്ലീഷ്", "icon": "BookOpen", "color": "from-violet-600 to-purple-700", "chapters_count": 0 },
+      { "id": "malayalam_i", "name": "Malayalam I", "name_ml": "മലയാളം I", "icon": "BookOpen", "color": "from-rose-500 to-pink-600", "chapters_count": 0 },
+      { "id": "malayalam_ii", "name": "Malayalam II", "name_ml": "മലയാളം II", "icon": "BookOpen", "color": "from-pink-500 to-rose-600", "chapters_count": 0 },
+      { "id": "social_science", "name": "Social Science", "name_ml": "സാമൂഹ്യശാസ്ത്രം", "icon": "Globe", "color": "from-orange-500 to-red-600", "chapters_count": 0 },
+      { "id": "hindi", "name": "Hindi", "name_ml": "ഹിന്ദി", "icon": "Languages", "color": "from-red-500 to-rose-600", "chapters_count": 0 },
+      { "id": "it", "name": "Information Technology", "name_ml": "IT", "icon": "Laptop", "color": "from-sky-500 to-blue-600", "chapters_count": 0 }
     ],
     "class_06": [
-      {
-        "id": "basic_science",
-        "name": "Basic Science",
-        "name_ml": "അടിസ്ഥാന ശാസ്ത്രം",
-        "type": "science",
-        "icon": "Sparkles",
-        "color": "from-cyan-500 to-blue-600",
-        "accent": "cyan",
-        "chapters_count": 1
-      }
+      { "id": "basic_science", "name": "Basic Science", "name_ml": "അടിസ്ഥാന ശാസ്ത്രം", "icon": "Sparkles", "color": "from-cyan-500 to-blue-600", "chapters_count": 1 },
+      { "id": "maths", "name": "Mathematics", "name_ml": "ഗണിതം", "icon": "Calculator", "color": "from-blue-600 to-indigo-700", "chapters_count": 0 },
+      { "id": "english", "name": "English", "name_ml": "ഇംഗ്ലീഷ്", "icon": "BookOpen", "color": "from-violet-600 to-purple-700", "chapters_count": 0 },
+      { "id": "malayalam_i", "name": "Malayalam I", "name_ml": "മലയാളം I", "icon": "BookOpen", "color": "from-rose-500 to-pink-600", "chapters_count": 0 },
+      { "id": "malayalam_ii", "name": "Malayalam II", "name_ml": "മലയാളം II", "icon": "BookOpen", "color": "from-pink-500 to-rose-600", "chapters_count": 0 },
+      { "id": "social_science", "name": "Social Science", "name_ml": "സാമൂഹ്യശാസ്ത്രം", "icon": "Globe", "color": "from-orange-500 to-red-600", "chapters_count": 0 },
+      { "id": "hindi", "name": "Hindi", "name_ml": "ഹിന്ദി", "icon": "Languages", "color": "from-red-500 to-rose-600", "chapters_count": 0 },
+      { "id": "it", "name": "Information Technology", "name_ml": "IT", "icon": "Laptop", "color": "from-sky-500 to-blue-600", "chapters_count": 0 }
     ],
     "class_05": [
-      {
-        "id": "basic_science",
-        "name": "Basic Science",
-        "name_ml": "അടിസ്ഥാന ശാസ്ത്രം",
-        "type": "science",
-        "icon": "Sprout",
-        "color": "from-lime-500 to-green-600",
-        "accent": "lime",
-        "chapters_count": 1
-      }
+      { "id": "basic_science", "name": "Basic Science", "name_ml": "അടിസ്ഥാന ശാസ്ത്രം", "icon": "Sprout", "color": "from-lime-500 to-green-600", "chapters_count": 1 },
+      { "id": "maths", "name": "Mathematics", "name_ml": "ഗണിതം", "icon": "Calculator", "color": "from-blue-600 to-indigo-700", "chapters_count": 0 },
+      { "id": "english", "name": "English", "name_ml": "ഇംഗ്ലീഷ്", "icon": "BookOpen", "color": "from-violet-600 to-purple-700", "chapters_count": 0 },
+      { "id": "malayalam_i", "name": "Malayalam I", "name_ml": "മലയാളം I", "icon": "BookOpen", "color": "from-rose-500 to-pink-600", "chapters_count": 0 },
+      { "id": "malayalam_ii", "name": "Malayalam II", "name_ml": "മലയാളം II", "icon": "BookOpen", "color": "from-pink-500 to-rose-600", "chapters_count": 0 },
+      { "id": "social_science", "name": "Social Science", "name_ml": "സാമൂഹ്യശാസ്ത്രം", "icon": "Globe", "color": "from-orange-500 to-red-600", "chapters_count": 0 },
+      { "id": "hindi", "name": "Hindi", "name_ml": "ഹിന്ദി", "icon": "Languages", "color": "from-red-500 to-rose-600", "chapters_count": 0 },
+      { "id": "it", "name": "Information Technology", "name_ml": "IT", "icon": "Laptop", "color": "from-sky-500 to-blue-600", "chapters_count": 0 }
     ]
   },
   "chapters": {
-    "class_10_malayalam": [
+    "class_10_malayalam_i": [
       {
         "id": "ch01_plavilakkanji",
         "number": 1,
@@ -218,7 +152,7 @@
         "slides_count": 4,
         "duration": "30 mins",
         "files": {
-          "ml": "content/notes/class_10/malayalam/ch01_plavilakkanji_ml.md"
+          "ml": "content/notes/class_10/malayalam_i/ch01_plavilakkanji_ml.md"
         }
       }
     ],
@@ -375,7 +309,7 @@
         }
       }
     ],
-    "class_10_social_science": [
+    "class_10_social_science_1": [
       {
         "id": "ch01_revolutions_that_influenced_the_world",
         "number": 1,
@@ -388,8 +322,8 @@
         "slides_count": 6,
         "duration": "40 mins",
         "files": {
-          "en": "content/notes/class_10/social_science/ch01_revolutions_en.md",
-          "ml": "content/notes/class_10/social_science/ch01_revolutions_ml.md"
+          "en": "content/notes/class_10/social_science_1/ch01_revolutions_en.md",
+          "ml": "content/notes/class_10/social_science_1/ch01_revolutions_ml.md"
         }
       }
     ],

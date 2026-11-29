@@ -11,7 +11,11 @@ import {
   Sprout,
   BookOpen,
   ArrowRight,
-  GraduationCap
+  GraduationCap,
+  Laptop,
+  Languages,
+  Compass,
+  FileText
 } from 'lucide-react';
 
 const ICON_MAP = {
@@ -24,7 +28,11 @@ const ICON_MAP = {
   Leaf,
   Sparkles,
   Sprout,
-  BookOpen
+  BookOpen,
+  Laptop,
+  Languages,
+  Compass,
+  FileText
 };
 
 export default function SubjectGrid({
