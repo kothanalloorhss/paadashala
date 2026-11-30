@@ -9,7 +9,8 @@ import {
   ExternalLink,
   MessageCircle,
   FilePlus2,
-  RotateCw
+  RotateCw,
+  WifiOff
 } from 'lucide-react';
 import LanguageSwitcher from './LanguageSwitcher';
 
@@ -41,7 +42,8 @@ export default function Navbar({
   onToggleDarkMode,
   onGoHome,
   onRefreshContent,
-  isRefreshing
+  isRefreshing,
+  isOffline
 }) {
   return (
     <header className="sticky top-0 z-30 backdrop-blur-md bg-white/80 dark:bg-slate-900/80 border-b border-slate-200/80 dark:border-slate-800 transition-colors">
@@ -107,6 +109,14 @@ export default function Navbar({
             <WhatsAppIcon className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400" />
             <span>WhatsApp</span>
           </a>
+
+          {/* Offline Pill Indicator */}
+          {isOffline && (
+            <div className="flex items-center gap-1 px-2.5 py-1 rounded-lg bg-amber-500/10 border border-amber-500/30 text-amber-600 dark:text-amber-400 text-xs font-semibold">
+              <WifiOff className="w-3.5 h-3.5" />
+              <span className="hidden sm:inline">{currentLang === 'ml' ? 'ഓഫ്‌ലൈൻ മോഡ്' : 'Offline Mode'}</span>
+            </div>
+          )}
 
           {/* Sync / Refresh Button */}
           {onRefreshContent && (

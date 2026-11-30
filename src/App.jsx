@@ -24,9 +24,35 @@ export default function App() {
   const [isSearchOpen, setIsSearchOpen] = useState(false);
   const [isRefreshing, setIsRefreshing] = useState(false);
   const [lastUpdatedTime, setLastUpdatedTime] = useState(null);
+  const [isOffline, setIsOffline] = useState(!navigator.onLine);
+
+  // Monitor Online/Offline Status
+  useEffect(() => {
+    const handleOnline = () => setIsOffline(false);
+    const handleOffline = () => setIsOffline(true);
+
+    window.addEventListener('online', handleOnline);
+    window.addEventListener('offline', handleOffline);
+
+    return () => {
+      window.removeEventListener('online', handleOnline);
+      window.removeEventListener('offline', handleOffline);
+    };
+  }, []);
 
   // Dynamic Catalog Fetcher & Live Synchronizer
   const fetchLatestCatalog = async (silent = true) => {
+    if (!navigator.onLine) {
+      // If offline, check localStorage backup or rely on service worker cache
+      const cached = localStorage.getItem('padashala_cached_catalog');
+      if (cached) {
+        try {
+          setCatalog(JSON.parse(cached));
+        } catch (e) {}
+      }
+      return;
+    }
+
     if (!silent) setIsRefreshing(true);
     try {
       const basePath = import.meta.env.BASE_URL || '/';
@@ -45,13 +71,55 @@ export default function App() {
         const freshCatalog = await res.json();
         setCatalog(freshCatalog);
         setLastUpdatedTime(new Date());
+        try {
+          localStorage.setItem('padashala_cached_catalog', JSON.stringify(freshCatalog));
+        } catch (e) {}
       }
     } catch (err) {
-      console.warn('Could not fetch remote catalog, using bundled catalog:', err);
+      console.warn('Could not fetch remote catalog, using bundled/cached catalog:', err);
+      const cached = localStorage.getItem('padashala_cached_catalog');
+      if (cached) {
+        try {
+          setCatalog(JSON.parse(cached));
+        } catch (e) {}
+      }
     } finally {
       if (!silent) setIsRefreshing(false);
     }
   };
+
+  // Pre-cache all catalog notes in the background once catalog is loaded (so all slides work offline)
+  useEffect(() => {
+    if (!catalog?.chapters || !navigator.onLine) return;
+
+    const urlsToCache = [];
+    Object.values(catalog.chapters).forEach((chapList) => {
+      if (Array.isArray(chapList)) {
+        chapList.forEach((ch) => {
+          if (ch?.files) {
+            Object.values(ch.files).forEach((filePath) => {
+              if (filePath && typeof filePath === 'string') {
+                urlsToCache.push(filePath);
+              }
+            });
+          }
+        });
+      }
+    });
+
+    if (urlsToCache.length > 0 && 'caches' in window) {
+      // Warm up cache for offline classroom presentations
+      caches.open('padashala-v1').then((cache) => {
+        urlsToCache.forEach((url) => {
+          fetch(url)
+            .then((res) => {
+              if (res.ok) cache.put(url, res);
+            })
+            .catch(() => {});
+        });
+      });
+    }
+  }, [catalog]);
 
   // 1. Fetch latest catalog immediately on load & poll periodically for new uploads/changes
   useEffect(() => {
@@ -281,6 +349,7 @@ export default function App() {
           onGoHome={handleGoHome}
           onRefreshContent={() => fetchLatestCatalog(false)}
           isRefreshing={isRefreshing}
+          isOffline={isOffline}
         />
       )}
 
