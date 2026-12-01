@@ -11,6 +11,7 @@ import {
   MessageCircle
 } from 'lucide-react';
 import { WHATSAPP_CONTACT_URL } from './Navbar';
+import { isLanguageSubject } from '../utils/subjectUtils';
 
 function WhatsAppIcon({ className = "w-4 h-4" }) {
   return (
@@ -98,7 +99,9 @@ export default function ChapterList({
           <div className="grid grid-cols-1 gap-4">
             {chapters.map((ch, idx) => {
               const topics = isMl ? (ch.topics_ml || ch.topics) : ch.topics;
-              const hasDual = ch.files?.ml && ch.files?.en;
+              const isLangSubject = isLanguageSubject(currentSubject?.id);
+              const isSingleVersion = isLangSubject || ch.single_version || Boolean(ch.files?.single);
+              const hasDual = !isSingleVersion && ch.files?.ml && ch.files?.en && ch.files.ml !== ch.files.en;
 
               return (
                 <article
@@ -112,19 +115,21 @@ export default function ChapterList({
                         {isMl ? `അധ്യായം ${ch.number || idx + 1}` : `Chapter ${ch.number || idx + 1}`}
                       </span>
 
-                      {hasDual ? (
-                        <span className="inline-flex items-center gap-1 text-[11px] font-medium text-emerald-700 dark:text-emerald-400 bg-emerald-50 dark:bg-emerald-950/50 px-2 py-0.5 rounded-full border border-emerald-200 dark:border-emerald-800">
-                          <Globe2 className="w-3 h-3" />
-                          <span>മലയാളം & English</span>
-                        </span>
-                      ) : ch.files?.ml ? (
-                        <span className="inline-flex items-center gap-1 text-[11px] font-medium text-indigo-700 dark:text-indigo-400 bg-indigo-50 dark:bg-indigo-950/50 px-2 py-0.5 rounded-full border border-indigo-200 dark:border-indigo-800">
-                          <span>മലയാളം പതിപ്പ്</span>
-                        </span>
-                      ) : (
-                        <span className="inline-flex items-center gap-1 text-[11px] font-medium text-blue-700 dark:text-blue-400 bg-blue-50 dark:bg-blue-950/50 px-2 py-0.5 rounded-full border border-blue-200 dark:border-blue-800">
-                          <span>English Version</span>
-                        </span>
+                      {!isLangSubject && (
+                        hasDual ? (
+                          <span className="inline-flex items-center gap-1 text-[11px] font-medium text-emerald-700 dark:text-emerald-400 bg-emerald-50 dark:bg-emerald-950/50 px-2 py-0.5 rounded-full border border-emerald-200 dark:border-emerald-800">
+                            <Globe2 className="w-3 h-3" />
+                            <span>മലയാളം & English</span>
+                          </span>
+                        ) : !isSingleVersion && ch.files?.ml ? (
+                          <span className="inline-flex items-center gap-1 text-[11px] font-medium text-indigo-700 dark:text-indigo-400 bg-indigo-50 dark:bg-indigo-950/50 px-2 py-0.5 rounded-full border border-indigo-200 dark:border-indigo-800">
+                            <span>മലയാളം പതിപ്പ്</span>
+                          </span>
+                        ) : !isSingleVersion && ch.files?.en ? (
+                          <span className="inline-flex items-center gap-1 text-[11px] font-medium text-blue-700 dark:text-blue-400 bg-blue-50 dark:bg-blue-950/50 px-2 py-0.5 rounded-full border border-blue-200 dark:border-blue-800">
+                            <span>English Version</span>
+                          </span>
+                        ) : null
                       )}
 
                       <span className="inline-flex items-center gap-1 text-xs text-slate-500 dark:text-slate-400">

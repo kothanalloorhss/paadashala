@@ -16,6 +16,7 @@ import {
   Palette
 } from 'lucide-react';
 import { parseMarkdownToSlides } from '../utils/markdownParser';
+import { isLanguageSubject } from '../utils/subjectUtils';
 import SlideOverviewModal from './SlideOverviewModal';
 
 const PRESENTATION_THEMES = {
@@ -118,11 +119,25 @@ export default function SlidePresenter({
     }
   }, [currentSlideIndex]);
 
-  // Check if dual-language files exist for this chapter
-  const hasDualFiles = chapter?.files && chapter.files.ml && chapter.files.en;
+  // Language subjects only ever have one note version (no English/Malayalam dual versions)
+  const isLangSubject = isLanguageSubject(currentSubject?.id) || Boolean(chapter?.single_version);
+
+  // Check if distinct dual-language files exist for this chapter
+  const hasDualFiles =
+    !isLangSubject &&
+    Boolean(chapter?.files?.ml && chapter?.files?.en && chapter.files.ml !== chapter.files.en);
 
   // Determine current file path or direct rawMarkdown
-  const currentFilePath = chapter?.files ? chapter.files[lang] || chapter.files['en'] || chapter.files['ml'] : null;
+  const currentFilePath = chapter?.files
+    ? isLangSubject
+      ? chapter.files.single || Object.values(chapter.files)[0] || null
+      : chapter.files[lang] ||
+        chapter.files.single ||
+        chapter.files.en ||
+        chapter.files.ml ||
+        Object.values(chapter.files)[0] ||
+        null
+    : null;
 
   // Load markdown content when file or lang changes
   useEffect(() => {

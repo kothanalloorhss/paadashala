@@ -567,8 +567,9 @@
         "slides_count": 6,
         "duration": "36 mins",
         "files": {
-          "en": "content/notes/class_10/english/ch01_banyan_tree_en.md"
-        }
+          "single": "content/notes/class_10/english/ch01_banyan_tree_en.md"
+        },
+        "single_version": true
       }
     ],
     "class_10_physics": [
@@ -598,7 +599,8 @@
         "files": {
           "en": "content/notes/class_10/physics/ch01_electric_current_en.md",
           "ml": "content/notes/class_10/physics/ch01_electric_current_ml.md"
-        }
+        },
+        "single_version": false
       },
       {
         "id": "ch02_magnetic_effect",
@@ -626,7 +628,8 @@
         "files": {
           "en": "content/notes/class_10/physics/ch02_magnetic_effect_en.md",
           "ml": "content/notes/class_10/physics/ch02_magnetic_effect_ml.md"
-        }
+        },
+        "single_version": false
       }
     ],
     "class_10_chemistry": [
@@ -654,7 +657,8 @@
         "files": {
           "en": "content/notes/class_10/chemistry/ch01_periodic_table_en.md",
           "ml": "content/notes/class_10/chemistry/ch01_periodic_table_ml.md"
-        }
+        },
+        "single_version": false
       },
       {
         "id": "ch02_gas_laws_and_mole_concept",
@@ -710,7 +714,8 @@
         "files": {
           "en": "content/notes/class_10/biology/ch01_sensations_en.md",
           "ml": "content/notes/class_10/biology/ch01_sensations_ml.md"
-        }
+        },
+        "single_version": false
       },
       {
         "id": "ch02_windows_of_knowledge",
@@ -764,7 +769,8 @@
         "files": {
           "en": "content/notes/class_10/maths/ch01_arithmetic_en.md",
           "ml": "content/notes/class_10/maths/ch01_arithmetic_ml.md"
-        }
+        },
+        "single_version": false
       },
       {
         "id": "ch02_circles_and_tangents",
@@ -844,7 +850,8 @@
         "files": {
           "en": "content/notes/class_09/physics/ch01_fluids_en.md",
           "ml": "content/notes/class_09/physics/ch01_fluids_ml.md"
-        }
+        },
+        "single_version": false
       },
       {
         "id": "ch02_motion_laws",
@@ -898,7 +905,8 @@
         "files": {
           "en": "content/notes/class_08/basic_science/ch01_matter_en.md",
           "ml": "content/notes/class_08/basic_science/ch01_matter_ml.md"
-        }
+        },
+        "single_version": false
       },
       {
         "id": "ch02_life_mysteries_in_cells",
@@ -1004,7 +1012,8 @@
         "files": {
           "en": "content/notes/class_05/basic_science/ch01_plants_en.md",
           "ml": "content/notes/class_05/basic_science/ch01_plants_ml.md"
-        }
+        },
+        "single_version": false
       }
     ],
     "class_06_english": [
@@ -1018,9 +1027,9 @@
         "slides_count": 6,
         "duration": "36 mins",
         "files": {
-          "ml": "content/notes/class_06/english/unit-1-crow-boy.md",
-          "en": "content/notes/class_06/english/unit-1-crow-boy.md"
-        }
+          "single": "content/notes/class_06/english/unit-1-crow-boy.md"
+        },
+        "single_version": true
       },
       {
         "id": "unit-2-the-boy-who-harnessed-the-wind",
@@ -1032,9 +1041,9 @@
         "slides_count": 5,
         "duration": "30 mins",
         "files": {
-          "en": "content/notes/class_06/english/unit-2-the-boy-who-harnessed-the-wind.md",
-          "ml": "content/notes/class_06/english/unit-2-the-boy-who-harnessed-the-wind.md"
-        }
+          "single": "content/notes/class_06/english/unit-2-the-boy-who-harnessed-the-wind.md"
+        },
+        "single_version": true
       }
     ],
     "class_10_malayalam": [
@@ -1048,8 +1057,9 @@
         "slides_count": 5,
         "duration": "30 mins",
         "files": {
-          "ml": "content/notes/class_10/malayalam/ch01_plavilakkanji_ml.md"
-        }
+          "single": "content/notes/class_10/malayalam/ch01_plavilakkanji_ml.md"
+        },
+        "single_version": true
       }
     ]
   }

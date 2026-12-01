@@ -146,7 +146,9 @@ export default function GlobalSearchModal({
                   </div>
 
                   <h4 className="text-sm font-bold text-slate-800 dark:text-slate-100 group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition-colors">
-                    {item.chapter.title} / {item.chapter.title_ml}
+                    {item.chapter.title_ml && item.chapter.title_ml !== item.chapter.title
+                      ? `${item.chapter.title} / ${item.chapter.title_ml}`
+                      : item.chapter.title}
                   </h4>
 
                   <p className="text-xs text-slate-500 dark:text-slate-400 line-clamp-1">

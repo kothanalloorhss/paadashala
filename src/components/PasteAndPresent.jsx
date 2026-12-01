@@ -23,7 +23,7 @@ Target Details:
 - Class / Standard: [ENTER CLASS, e.g., Class 10 / Class 8]
 - Subject: [ENTER SUBJECT, e.g., Physics / Biology / Malayalam / English]
 - Chapter Name: [ENTER CHAPTER NAME]
-- Medium / Language: [ENTER LANGUAGE, e.g., Malayalam, English, or provide both versions]
+- Medium / Language: [ENTER MEDIUM, e.g., Malayalam or English; for Language subjects like English/Malayalam/Hindi, provide a single version]
 
 Formatting Guidelines:
 1. Separate each slide using three hyphens (---) on a new line.
@@ -277,10 +277,12 @@ export default function PasteAndPresent({ onPresent, onBack, currentLang }) {
           <div className="p-3.5 rounded-2xl bg-white dark:bg-slate-800/80 border border-slate-200/80 dark:border-slate-700/80 shadow-2xs space-y-1">
             <span className="font-extrabold text-indigo-600 dark:text-indigo-400">Step 3</span>
             <h3 className="font-bold text-slate-800 dark:text-slate-200">
-              {isMl ? 'ഭാഷ വ്യക്തമാക്കുക' : 'Specify Medium / Language'}
+              {isMl ? 'ഭാഷ / മീഡിയം വ്യക്തമാക്കുക' : 'Specify Medium / Subject'}
             </h3>
             <p className="text-slate-500 dark:text-slate-400 leading-relaxed text-[11px]">
-              {isMl ? 'ഭാഷാ വിഷയമാണെങ്കിൽ മലയാളം, ഇംഗ്ലീഷ് പതിപ്പുകൾ ആവശ്യപ്പെടുക.' : 'Specify Malayalam, English, or dual medium versions in the prompt.'}
+              {isMl
+                ? 'സയൻസ്/ഗണിത വിഷയങ്ങൾക്ക് മലയാളം അല്ലെങ്കിൽ ഇംഗ്ലീഷ് മീഡിയം വ്യക്തമാക്കുക. ഭാഷാ വിഷയങ്ങൾക്ക് ഒരു പതിപ്പ് മാത്രം മതി.'
+                : 'Specify Malayalam or English medium for Science/Maths. Language subjects only need one version.'}
             </p>
           </div>
 

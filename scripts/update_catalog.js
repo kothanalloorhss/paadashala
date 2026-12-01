@@ -10,6 +10,24 @@ const CATALOG_PATH = path.join(BASE_DIR, 'public', 'content', 'catalog.json');
 const NOTES_DIR = path.join(BASE_DIR, 'public', 'content', 'notes');
 const ROOT_NOTES_DIR = path.join(BASE_DIR, 'notes');
 
+const LANGUAGE_SUBJECT_IDS = new Set([
+  'english',
+  'hindi',
+  'malayalam',
+  'malayalam_i',
+  'malayalam_ii',
+  'arabic',
+  'sanskrit',
+  'urdu',
+  'tamil',
+  'kannada'
+]);
+
+function isLanguageSubject(subId) {
+  const normalized = String(subId || '').toLowerCase().trim();
+  return LANGUAGE_SUBJECT_IDS.has(normalized) || normalized.startsWith('malayalam');
+}
+
 // 1. Sync notes from root `notes/` to `public/content/notes/`
 if (fs.existsSync(ROOT_NOTES_DIR)) {
   function copyRecursiveSync(src, dest) {
@@ -61,39 +79,45 @@ for (const cls of classes) {
       catalog.chapters[key] = [];
     }
 
-    // Group files by base chapter name (strip _en or _ml)
+    const isLangSub = isLanguageSubject(sub);
+
+    // Group files by base chapter name (strip _en or _ml only for non-language subjects)
     const chapterGroups = {};
 
     for (const file of mdFiles) {
       const fullPath = path.join(subPath, file);
       const content = fs.readFileSync(fullPath, 'utf-8');
 
-      let baseName = file.replace(/\.md$/, '');
+      const baseName = file.replace(/\.md$/, '');
       const relativeWebPath = `content/notes/${cls}/${sub}/${file}`;
 
-      if (baseName.endsWith('_ml')) {
+      if (isLangSub) {
+        // Language subjects (English, Malayalam, Hindi, etc.) always have only one version
+        const cleanBase = baseName.replace(/_(en|ml)$/, '');
+        if (!chapterGroups[cleanBase]) chapterGroups[cleanBase] = { files: {}, content: {}, singleVersion: true };
+        chapterGroups[cleanBase].files['single'] = relativeWebPath;
+        chapterGroups[cleanBase].content['single'] = content;
+      } else if (baseName.endsWith('_ml')) {
         const cleanBase = baseName.slice(0, -3);
-        if (!chapterGroups[cleanBase]) chapterGroups[cleanBase] = { files: {}, content: {} };
+        if (!chapterGroups[cleanBase]) chapterGroups[cleanBase] = { files: {}, content: {}, singleVersion: false };
         chapterGroups[cleanBase].files['ml'] = relativeWebPath;
         chapterGroups[cleanBase].content['ml'] = content;
       } else if (baseName.endsWith('_en')) {
         const cleanBase = baseName.slice(0, -3);
-        if (!chapterGroups[cleanBase]) chapterGroups[cleanBase] = { files: {}, content: {} };
+        if (!chapterGroups[cleanBase]) chapterGroups[cleanBase] = { files: {}, content: {}, singleVersion: false };
         chapterGroups[cleanBase].files['en'] = relativeWebPath;
         chapterGroups[cleanBase].content['en'] = content;
       } else {
-        // Universal / general file without language suffix - make it available in both modes
-        if (!chapterGroups[baseName]) chapterGroups[baseName] = { files: {}, content: {} };
-        chapterGroups[baseName].files['en'] = relativeWebPath;
-        chapterGroups[baseName].files['ml'] = relativeWebPath;
-        chapterGroups[baseName].content['en'] = content;
-        chapterGroups[baseName].content['ml'] = content;
+        // General single file without language suffix
+        if (!chapterGroups[baseName]) chapterGroups[baseName] = { files: {}, content: {}, singleVersion: true };
+        chapterGroups[baseName].files['single'] = relativeWebPath;
+        chapterGroups[baseName].content['single'] = content;
       }
     }
 
     // Process each chapter group into catalog.chapters[key]
     for (const [baseName, grp] of Object.entries(chapterGroups)) {
-      const primaryContent = grp.content.en || grp.content.ml || Object.values(grp.content)[0];
+      const primaryContent = grp.content.single || grp.content.en || grp.content.ml || Object.values(grp.content)[0];
       
       // Extract title from first # heading
       const titleMatch = primaryContent.match(/^#+\s+(.+)$/m);
@@ -118,7 +142,14 @@ for (const cls of classes) {
       const slidesCount = (primaryContent.split(/\n\s*---\s*\n/).length) || 1;
 
       // Check if chapter already exists in catalog
-      const existingIdx = catalog.chapters[key].findIndex(c => c.id === baseName || (c.files && (c.files.en === grp.files.en || c.files.ml === grp.files.ml)));
+      const existingIdx = catalog.chapters[key].findIndex(
+        c =>
+          c.id === baseName ||
+          (c.files &&
+            ((grp.files.en && c.files.en === grp.files.en) ||
+              (grp.files.ml && c.files.ml === grp.files.ml) ||
+              (grp.files.single && (c.files.single === grp.files.single || c.files.en === grp.files.single || c.files.ml === grp.files.single))))
+      );
 
       const chapterEntry = {
         id: baseName,
@@ -129,6 +160,7 @@ for (const cls of classes) {
         description_ml: desc,
         slides_count: slidesCount,
         duration: `${Math.max(15, slidesCount * 6)} mins`,
+        single_version: grp.singleVersion || isLangSub,
         files: grp.files
       };
 
@@ -136,7 +168,7 @@ for (const cls of classes) {
         catalog.chapters[key][existingIdx] = {
           ...catalog.chapters[key][existingIdx],
           ...chapterEntry,
-          files: { ...catalog.chapters[key][existingIdx].files, ...grp.files }
+          files: grp.files
         };
       } else {
         catalog.chapters[key].push(chapterEntry);
