@@ -75,7 +75,7 @@ export default function GlobalSearchModal({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-start justify-center pt-20 px-4 bg-slate-950/70 backdrop-blur-sm animate-fadeIn"
+      className="fixed inset-0 z-50 flex items-start justify-center pt-4 sm:pt-20 px-3 sm:px-4 bg-slate-950/70 backdrop-blur-sm animate-fadeIn overscroll-contain safe-top safe-bottom"
       role="dialog"
       aria-modal="true"
       aria-label="Search all classroom notes"
@@ -83,24 +83,24 @@ export default function GlobalSearchModal({
     >
       <div
         onClick={(e) => e.stopPropagation()}
-        className="w-full max-w-2xl bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-2xl overflow-hidden flex flex-col"
+        className="w-full max-w-2xl max-h-[85dvh] bg-white dark:bg-slate-900 rounded-2xl sm:rounded-3xl border border-slate-200 dark:border-slate-800 shadow-2xl overflow-hidden flex flex-col"
       >
         {/* Search Input */}
-        <div className="p-4 border-b border-slate-200 dark:border-slate-800 flex items-center gap-3">
-          <Search className="w-5 h-5 text-indigo-500 shrink-0" />
+        <div className="p-3 sm:p-4 border-b border-slate-200 dark:border-slate-800 flex items-center gap-2 sm:gap-3">
+          <Search className="w-5 h-5 text-indigo-500 shrink-0" aria-hidden="true" />
           <input
             ref={inputRef}
             type="text"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            placeholder={currentLang === 'ml' ? 'വിഷയം, അധ്യായം അല്ലെങ്കിൽ ആശയം തിരയുക (ഉദാ: ജൂൾ നിയമം, Bohr Model)...' : 'Search by subject, chapter, or concept (e.g., Electric Current, Periodic Table)...'}
+            placeholder={currentLang === 'ml' ? 'വിഷയം, അധ്യായം അല്ലെങ്കിൽ ആശയം തിരയുക...' : 'Search by subject, chapter, or concept...'}
             className="w-full bg-transparent text-sm sm:text-base text-slate-800 dark:text-slate-100 placeholder-slate-400 outline-none"
           />
           {query && (
             <button
               type="button"
               onClick={() => setQuery('')}
-              className="text-xs text-slate-400 hover:text-slate-600 dark:hover:text-slate-200"
+              className="px-2 py-1 text-xs text-slate-400 hover:text-slate-600 dark:hover:text-slate-200"
             >
               Clear
             </button>
@@ -108,14 +108,15 @@ export default function GlobalSearchModal({
           <button
             type="button"
             onClick={onClose}
-            className="p-1 rounded-lg text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800"
+            aria-label="Close search"
+            className="p-2 rounded-lg text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 flex items-center justify-center"
           >
-            <X className="w-5 h-5" />
+            <X className="w-5 h-5" aria-hidden="true" />
           </button>
         </div>
 
         {/* Results */}
-        <div className="p-4 max-h-[60vh] overflow-y-auto space-y-2">
+        <div className="p-3 sm:p-4 max-h-[65dvh] overflow-y-auto overscroll-contain space-y-2">
           <div className="text-[11px] font-bold text-slate-400 uppercase tracking-wider px-2 mb-1">
             {q ? `Search Results (${results.length})` : 'Popular Chapters'}
           </div>

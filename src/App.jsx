@@ -109,7 +109,7 @@ export default function App() {
 
     if (urlsToCache.length > 0 && 'caches' in window) {
       // Warm up cache for offline classroom presentations
-      caches.open('padashala-v1').then((cache) => {
+      caches.open('padashala-v2').then((cache) => {
         urlsToCache.forEach((url) => {
           fetch(url)
             .then((res) => {
@@ -335,7 +335,7 @@ export default function App() {
   }
 
   return (
-    <div className="min-h-screen bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100 flex flex-col font-sans transition-colors duration-200">
+    <div className="min-h-[100dvh] bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100 flex flex-col font-sans transition-colors duration-200">
       
       {/* Top Navbar */}
       {view !== 'presentation' && (
@@ -354,7 +354,9 @@ export default function App() {
       )}
 
       {/* Main Container */}
-      <main className="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6">
+      <main className={`flex-1 max-w-7xl w-full mx-auto ${
+        view === 'presentation' ? 'px-1.5 py-1 sm:px-6 sm:py-3' : 'px-3.5 sm:px-6 lg:px-8 py-4 sm:py-6'
+      }`}>
         
         {/* Breadcrumb Navigation */}
         {view !== 'home' && view !== 'presentation' && (
@@ -426,7 +428,7 @@ export default function App() {
 
       {/* Footer */}
       {view !== 'presentation' && (
-        <footer className="mt-auto border-t border-slate-200 dark:border-slate-800/80 bg-white dark:bg-slate-900/60 py-6 transition-colors">
+        <footer className="mt-auto border-t border-slate-200 dark:border-slate-800/80 bg-white dark:bg-slate-900/60 py-6 safe-bottom transition-colors">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500 dark:text-slate-400">
             <div>
               <p className="font-semibold text-slate-700 dark:text-slate-200">

@@ -1,5 +1,5 @@
 // Padashala Offline-First Service Worker
-const CACHE_NAME = 'padashala-v1';
+const CACHE_NAME = 'padashala-v2';
 
 // Static assets and shell to pre-cache on install
 const PRECACHE_URLS = [

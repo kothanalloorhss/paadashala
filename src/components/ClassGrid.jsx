@@ -97,8 +97,17 @@ export default function ClassGrid({
             return (
               <article
                 key={cls.id}
+                role="button"
+                tabIndex={0}
                 onClick={() => onSelectClass(cls.id)}
-                className="group relative bg-white dark:bg-slate-800/90 rounded-2xl p-6 border border-slate-200/80 dark:border-slate-700/80 hover:border-indigo-500 dark:hover:border-indigo-400 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-200 cursor-pointer flex flex-col justify-between"
+                onKeyDown={(e) => {
+                  if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault();
+                    onSelectClass(cls.id);
+                  }
+                }}
+                aria-label={`${isMl ? cls.title_ml : cls.title} - ${subjects.length} subjects`}
+                className="group relative bg-white dark:bg-slate-800/90 rounded-2xl p-5 sm:p-6 border border-slate-200/80 dark:border-slate-700/80 hover:border-indigo-500 dark:hover:border-indigo-400 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 shadow-sm hover:shadow-xl hover:-translate-y-1 active:scale-[0.985] transition-all duration-200 cursor-pointer flex flex-col justify-between"
               >
                 <div>
                   {/* Top Badges */}

@@ -298,7 +298,7 @@ export default function PasteAndPresent({ onPresent, onBack, currentLang }) {
         {/* Ready to Copy Prompt Box */}
         {showPromptDetails && (
           <div className="space-y-2 pt-2 animate-fadeIn">
-            <div className="flex items-center justify-between text-xs">
+            <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
               <span className="font-semibold text-slate-700 dark:text-slate-300 flex items-center gap-1.5">
                 <FileText className="w-3.5 h-3.5 text-indigo-500" />
                 <span>{isMl ? 'തയ്യാറാക്കിയ AI പ്രോംപ്റ്റ് (Ready-to-Copy Prompt):' : 'Ready-to-Copy Classroom AI Prompt:'}</span>
@@ -409,7 +409,7 @@ export default function PasteAndPresent({ onPresent, onBack, currentLang }) {
         </section>
       ) : (
         /* Markdown Editor & Paste Box */
-        <section className="bg-white dark:bg-slate-800/90 rounded-3xl p-6 sm:p-8 border border-slate-200 dark:border-slate-700 shadow-sm space-y-4">
+        <section className="bg-white dark:bg-slate-800/90 rounded-2xl sm:rounded-3xl p-4 sm:p-8 border border-slate-200 dark:border-slate-700 shadow-sm space-y-4">
           
           {/* Top Inputs: Title & Quick Sample */}
           <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">

@@ -2,15 +2,73 @@
 @tailwind components;
 @tailwind utilities;
 
+:root {
+  --target-size: 24px;
+}
+
+@media (pointer: coarse) {
+  :root {
+    --target-size: 44px;
+  }
+}
+
 @layer base {
   html {
     scroll-behavior: smooth;
+    scroll-padding-top: calc(4.5rem + env(safe-area-inset-top, 0px));
+    scroll-padding-bottom: calc(3.5rem + env(safe-area-inset-bottom, 0px));
     -webkit-tap-highlight-color: transparent;
   }
 
   body {
     @apply antialiased selection:bg-indigo-500 selection:text-white;
+    overflow-wrap: break-word;
   }
+
+  img,
+  video,
+  svg {
+    max-inline-size: 100%;
+  }
+
+  img,
+  video {
+    block-size: auto;
+  }
+
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+
+  :where(a, code) {
+    overflow-wrap: anywhere;
+  }
+
+  /* Ensure touch targets meet 44x44px on coarse pointer (touchscreen) devices */
+  :where(button, select, textarea, input:not([type="checkbox"], [type="radio"]), [role="button"], nav a, label:has(input[type="checkbox"], input[type="radio"])) {
+    min-block-size: var(--target-size);
+    touch-action: manipulation;
+  }
+
+  :where(button:not(.w-full), [role="button"]:not(.w-full)) {
+    min-inline-size: var(--target-size);
+  }
+}
+
+/* Safe area utility helpers for notched phones, tablets & smartboards */
+.safe-top {
+  padding-top: env(safe-area-inset-top, 0px);
+}
+
+.safe-bottom {
+  padding-bottom: max(0.75rem, env(safe-area-inset-bottom, 0px));
+}
+
+.safe-inline {
+  padding-left: max(0.75rem, env(safe-area-inset-left, 0px));
+  padding-right: max(0.75rem, env(safe-area-inset-right, 0px));
 }
 
 @keyframes fadeIn {
@@ -61,13 +119,18 @@
   line-height: 1.85; /* Generous line-height so Malayalam matras never touch or clip */
 }
 
+.slide-touch-area {
+  touch-action: pan-y;
+  overscroll-behavior-y: contain;
+}
+
 /* Headings */
 .slide-prose h1 {
-  font-size: clamp(1.85rem, 3.8vw, 3rem);
+  font-size: clamp(1.5rem, 1rem + 2.4vw, 2.9rem);
   font-weight: 800;
   line-height: 1.3;
-  margin-top: 0.5rem;
-  margin-bottom: 1.5rem;
+  margin-top: 0.25rem;
+  margin-bottom: 1.25rem;
   letter-spacing: -0.02em;
   color: #1e1b4b; /* Deep indigo */
 }
@@ -82,21 +145,21 @@
 }
 
 .slide-prose h2 {
-  font-size: clamp(1.4rem, 2.8vw, 2.15rem);
+  font-size: clamp(1.25rem, 0.95rem + 1.6vw, 2.15rem);
   font-weight: 700;
   line-height: 1.35;
-  margin-top: 1.25rem;
-  margin-bottom: 1.25rem;
+  margin-top: 1rem;
+  margin-bottom: 1.15rem;
   letter-spacing: -0.015em;
   padding-bottom: 0.5rem;
   border-bottom: 2px solid rgba(99, 102, 241, 0.2);
 }
 
 .slide-prose h3 {
-  font-size: clamp(1.15rem, 2vw, 1.5rem);
+  font-size: clamp(1.1rem, 0.9rem + 1vw, 1.5rem);
   font-weight: 600;
   line-height: 1.4;
-  margin-top: 1rem;
+  margin-top: 0.9rem;
   margin-bottom: 0.75rem;
   opacity: 0.9;
 }
@@ -105,6 +168,11 @@
   margin-top: 0.75rem;
   margin-bottom: 1.25rem;
   line-height: 1.9;
+  text-wrap: pretty;
+}
+
+.slide-prose li {
+  text-wrap: pretty;
 }
 
 /* Unordered and Ordered Lists */
@@ -194,23 +262,38 @@
   line-height: 1.8;
 }
 
-/* Tables */
-.slide-prose table {
+/* Responsive Tables inside Slides */
+.slide-table-wrapper {
   width: 100%;
-  border-collapse: separate;
-  border-spacing: 0;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior-x: contain;
   margin: 1.5rem 0;
   border: 1px solid rgba(148, 163, 184, 0.3);
   border-radius: 0.75rem;
-  overflow: hidden;
+}
+
+.slide-prose table {
+  width: 100%;
+  min-width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  margin: 0;
 }
 
 .slide-prose th,
 .slide-prose td {
-  padding: 0.85rem 1.25rem;
+  padding: 0.75rem 1rem;
   text-align: left;
   border-bottom: 1px solid rgba(148, 163, 184, 0.2);
   line-height: 1.6;
+}
+
+@media (min-width: 640px) {
+  .slide-prose th,
+  .slide-prose td {
+    padding: 0.85rem 1.25rem;
+  }
 }
 
 .slide-prose th {
